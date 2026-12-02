@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CREAIVE | 크리에이브 — We Create Stories That Interact</title>
+
+    <!-- 한글·본문: Pretendard Variable / 영문 헤드라인: Plus Jakarta Sans / 로고: Montserrat / 중문: Noto Sans SC -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN (정식 오픈 시 빌드된 CSS로 교체 권장) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Pretendard Variable"', 'Pretendard', '"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        editorial: ['"Plus Jakarta Sans"', '"Pretendard Variable"', 'Pretendard', '"Noto Sans SC"', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', '"Pretendard Variable"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: '#0F4B73',       // CREAIVE 로고 딥 오션 블루 (단색 포인트)
+                        brandHover: '#0A3554',  // 딥 오션 블루 호버
+                        ink: '#111315',         // 메인 다크 텍스트
+                        darkCanvas: '#111317',  // 포트폴리오 전용 딥 차콜 배경
+                        darkSurface: '#1A1D23', // 다크 섹션 카드 표면
+                        surface: '#FFFFFF',     // 메인 화이트 배경
+                        surfaceAlt: '#F7F8FA',  // 뉴트럴 오프화이트 보조 배경
+                        line: '#E5E7EB',        // 무채색 구분선
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #111315;
+            font-family: 'Pretendard Variable', Pretendard, 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            letter-spacing: -0.02em;
+            word-break: keep-all;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .font-editorial {
+            font-family: 'Plus Jakarta Sans', 'Pretendard Variable', Pretendard, 'Noto Sans SC', sans-serif;
+            letter-spacing: -0.03em;
+        }
+
+        .font-en-kicker {
+            font-family: 'Plus Jakarta Sans', 'Pretendard Variable', sans-serif;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        /* 아코디언 부드러운 열림/닫힘 */
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .accordion-item.open .accordion-content {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+        .accordion-icon {
+            transition: transform 0.28s ease;
+        }
+        .accordion-item.open .accordion-icon {
+            transform: rotate(45deg);
+        }
+
+        /* 스크롤 리빌 애니메이션 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 미니멀 무채색 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F8FA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748B;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-white text-ink selection:bg-brand selection:text-white">
+
+    <!-- ======================================================================
+         ⛔ [안내] 로고, 배너 이미지/동영상, 작품 포스터·제목·설명을 바꾸실 때는
+         HTML을 수정하지 마시고 맨 아래 <script> 안의 [✅ 수정 가능한 영역]만 수정하세요.
+         ====================================================================== -->
+
+    <!-- ==================== 상단 네비게이션 ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 border-b border-line bg-white/90 backdrop-blur-md transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
+            <a href="#top" class="flex items-center shrink-0" aria-label="CREAIVE 홈으로 이동">
+                <div id="header-logo-slot" class="h-8 md:h-9 flex items-center"></div>
+            </a>
+
+            <!-- 데스크톱 메뉴 -->
+            <nav class="hidden lg:flex items-center gap-8 text-[13px] font-medium text-neutral-600">
+                <a href="#work" class="hover:text-ink transition-colors" data-i18n="nav_work">제작 사례</a>
+                <a href="#services" class="hover:text-ink transition-colors" data-i18n="nav_services">사업 영역</a>
+                <a href="#global-production" class="hover:text-ink transition-colors" data-i18n="nav_global">한국 촬영 · 글로벌</a>
+                <a href="#studio" class="hover:text-ink transition-colors" data-i18n="nav_studio">스튜디오 소개</a>
+                <a href="#contact" class="hover:text-brand transition-colors" data-i18n="nav_contact">제작 문의 ↗</a>
+            </nav>
+
+            <!-- 우측: 언어 전환 & 프로젝트 문의 -->
+            <div class="hidden md:flex items-center gap-4">
+                <div class="flex items-center border border-line rounded-lg p-0.5 text-xs font-medium bg-surfaceAlt">
+                    <button type="button" class="lang-btn px-2.5 py-1 rounded-md bg-ink text-white transition-colors" data-lang="kr">KR</button>
+                    <button type="button" class="lang-btn px-2.5 py-1 rounded-md text-neutral-500 hover:text-ink transition-colors" data-lang="en">EN</button>
+                    <button type="button" class="lang-btn px-2.5 py-1 rounded-md text-neutral-500 hover:text-ink transition-colors" data-lang="cn">中文</button>
+                </div>
+
+                <a href="#contact" class="inline-flex items-center gap-1.5 bg-brand hover:bg-brandHover text-white font-semibold text-xs px-4 py-2.5 rounded-lg transition-colors">
+                    <span data-i18n="nav_cta">프로젝트 문의</span>
+                    <span>↗</span>
+                </a>
+            </div>
+
+            <!-- 모바일 햄버거 버튼 -->
+            <button id="mobile-menu-btn" type="button" aria-label="메뉴 열기" class="lg:hidden p-2 rounded-lg border border-line text-ink hover:bg-surfaceAlt transition-colors">
+                <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"></path>
+                </svg>
+                <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-line px-6 py-6 space-y-5 shadow-lg">
+            <div class="flex flex-col space-y-1 text-base font-medium text-ink">
+                <a href="#work" class="mobile-link py-2.5 border-b border-neutral-100 hover:text-brand" data-i18n="nav_work">제작 사례</a>
+                <a href="#services" class="mobile-link py-2.5 border-b border-neutral-100 hover:text-brand" data-i18n="nav_services">사업 영역</a>
+                <a href="#global-production" class="mobile-link py-2.5 border-b border-neutral-100 hover:text-brand" data-i18n="nav_global">한국 촬영 · 글로벌</a>
+                <a href="#studio" class="mobile-link py-2.5 border-b border-neutral-100 hover:text-brand" data-i18n="nav_studio">스튜디오 소개</a>
+                <a href="#contact" class="mobile-link py-2.5 hover:text-brand" data-i18n="nav_contact">제작 문의 ↗</a>
+            </div>
+            <div class="flex items-center justify-between pt-2 gap-3">
+                <div class="flex items-center gap-1 bg-surfaceAlt border border-line rounded-lg p-1 text-xs font-medium">
+                    <button type="button" class="lang-btn px-3 py-1.5 rounded-md bg-ink text-white" data-lang="kr">한국어</button>
+                    <button type="button" class="lang-btn px-3 py-1.5 rounded-md text-neutral-500" data-lang="en">English</button>
+                    <button type="button" class="lang-btn px-3 py-1.5 rounded-md text-neutral-500" data-lang="cn">简体中文</button>
+                </div>
+                <a href="#contact" class="mobile-link bg-brand text-white text-xs font-semibold px-4 py-2.5 rounded-lg shrink-0" data-i18n="nav_cta">프로젝트 문의 ↗</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO 섹션 (화이트 베이스 미니멀 여백 구조) ==================== -->
+    <section id="top" class="pt-32 md:pt-40 pb-16 md:pb-24 bg-white">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <!-- 상단 메타 라인 -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 md:mb-14 border-b border-line reveal visible">
+                <div class="inline-flex items-center gap-2 text-[11px] font-en-kicker font-semibold text-brand">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+                    <span data-i18n="hero_eyebrow">NEXT-GENERATION CONTENT STUDIO · SEOUL</span>
+                </div>
+                <p class="text-[11px] font-en-kicker font-medium text-neutral-400">
+                    WE CREATE STORIES THAT INTERACT
+                </p>
+            </div>
+
+            <!-- 메인 헤드라인 & 서브 카피 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-14 md:mb-16">
+                <div class="lg:col-span-8 reveal visible">
+                    <h1 class="font-editorial text-4xl sm:text-5xl md:text-[56px] lg:text-[62px] font-semibold leading-[1.18] text-ink" data-i18n="hero_headline">
+                        드라마·영화부터 AI·숏폼까지,<br>
+                        <span class="text-brand">상호작용하는 이야기</span>를 만듭니다.
+                    </h1>
+                </div>
+                <div class="lg:col-span-4 flex flex-col justify-between gap-7 reveal visible" style="transition-delay: 0.08s;">
+                    <p class="text-neutral-600 text-sm md:text-[15px] leading-[1.75]" data-i18n="hero_sub">
+                        CREAIVE는 AI 기술과 인간의 창의성을 결합하여 이야기가 '소비되는 콘텐츠'를 넘어 '체험되고 상호작용하는 콘텐츠'로 확장되는 차세대 콘텐츠 제작 스튜디오입니다.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-brand hover:bg-brandHover text-white font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors">
+                            <span data-i18n="hero_btn_inquire">프로젝트 문의</span>
+                            <span>↗</span>
+                        </a>
+                        <a href="#work" class="inline-flex items-center justify-center gap-2 border border-neutral-300 hover:border-ink text-ink font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors">
+                            <span data-i18n="hero_btn_work">제작 사례 보기</span>
+                            <span>↓</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 메인 시네마 쇼케이스 배너 (컬러 왜곡 없는 뉴트럴 다크 스크림 적용) -->
+            <div class="relative rounded-2xl overflow-hidden bg-darkCanvas aspect-[16/10] sm:aspect-[16/9] lg:aspect-[21/9] group reveal visible" style="transition-delay: 0.14s;">
+                <div id="hero-media-slot" class="absolute inset-0 w-full h-full"></div>
+
+                <!-- 작품 색감을 해치지 않는 무채색 그라데이션 오버레이 -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/10 pointer-events-none"></div>
+
+                <!-- 우측 상단 미니멀 태그 -->
+                <div class="hidden sm:flex absolute top-6 right-6 z-10 items-center gap-2">
+                    <span class="px-3 py-1.5 rounded-md bg-black/50 backdrop-blur-md border border-white/15 text-[10px] font-en-kicker font-semibold text-white">
+                        GLOBAL TOP 1 SHORT-FORM
+                    </span>
+                    <span class="px-3 py-1.5 rounded-md bg-black/50 backdrop-blur-md border border-white/15 text-[10px] font-en-kicker font-medium text-neutral-300">
+                        SEOUL HUB
+                    </span>
+                </div>
+
+                <!-- 하단 메타 & 액션 -->
+                <div class="absolute inset-x-0 bottom-0 p-6 sm:p-8 md:p-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 z-10">
+                    <div>
+                        <p class="text-[11px] font-en-kicker font-semibold text-neutral-300 mb-2">SELECTED REEL / CREAIVE</p>
+                        <h2 class="font-editorial text-xl sm:text-2xl md:text-3xl font-semibold text-white tracking-tight" data-i18n="hero_reel_title">
+                            메인컬처 제작 역량과 차세대 포맷의 결합
+                        </h2>
+                        <p class="text-xs sm:text-sm text-neutral-300 mt-1.5 font-normal" data-i18n="hero_reel_sub">
+                            Drama · Film · Short-Form · Generative AI · Interactive FMV · Korea Production Service
+                        </p>
+                    </div>
+                    <button id="hero-action-btn" type="button" onclick="handleHeroBannerAction()" class="inline-flex items-center gap-2.5 self-start sm:self-auto bg-white hover:bg-neutral-100 text-ink font-semibold text-xs sm:text-sm px-5 py-3 rounded-lg transition-colors">
+                        <span id="hero-action-icon" class="text-brand text-[11px]">▶</span>
+                        <span id="hero-action-label" data-i18n="hero_reel_btn">대표작 살펴보기</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 핵심 B2B 신뢰 지표 바 (기존 티커 바 대체) ==================== -->
+    <section class="border-y border-line bg-surfaceAlt">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-line">
+                <div class="py-6 sm:py-8 pr-4 lg:px-6 lg:first:pl-0">
+                    <p class="text-[10px] font-en-kicker font-semibold text-neutral-400 mb-1.5">TRACK RECORD</p>
+                    <p class="font-editorial text-lg sm:text-xl font-semibold text-ink" data-i18n="stat_1_v">글로벌 숏폼 TOP 1</p>
+                    <p class="text-xs text-neutral-500 mt-1" data-i18n="stat_1_d">GoodShort 오리지널 흥행 검증</p>
+                </div>
+                <div class="py-6 sm:py-8 pl-4 lg:px-6">
+                    <p class="text-[10px] font-en-kicker font-semibold text-neutral-400 mb-1.5">VALUE CHAIN</p>
+                    <p class="font-editorial text-lg sm:text-xl font-semibold text-ink" data-i18n="stat_2_v">All-in-One 인하우스</p>
+                    <p class="text-xs text-neutral-500 mt-1" data-i18n="stat_2_d">기획·제작·후반·유통 전 공정 통합</p>
+                </div>
+                <div class="py-6 sm:py-8 pr-4 lg:px-6">
+                    <p class="text-[10px] font-en-kicker font-semibold text-neutral-400 mb-1.5">NEXT FORMATS</p>
+                    <p class="font-editorial text-lg sm:text-xl font-semibold text-ink" data-i18n="stat_3_v">멀티 포맷 IP 확장</p>
+                    <p class="text-xs text-neutral-500 mt-1" data-i18n="stat_3_d">드라마·영화·AI·숏폼·FMV 게임</p>
+                </div>
+                <div class="py-6 sm:py-8 pl-4 lg:px-6 lg:last:pr-0">
+                    <p class="text-[10px] font-en-kicker font-semibold text-neutral-400 mb-1.5">GLOBAL HUB</p>
+                    <p class="font-editorial text-lg sm:text-xl font-semibold text-ink" data-i18n="stat_4_v">KR · EN · CN 협업</p>
+                    <p class="text-xs text-neutral-500 mt-1" data-i18n="stat_4_d">해외 제작사 한국 촬영 원스톱 지원</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 01 / SELECTED WORK (다크 차콜 블록: 작품 색감 집중) ==================== -->
+    <section id="work" class="py-24 md:py-32 bg-darkCanvas text-white">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <!-- 섹션 헤더 -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <p class="text-[11px] font-en-kicker font-semibold text-neutral-400 mb-3">01 / SELECTED WORK</p>
+                    <h2 class="font-editorial text-3xl sm:text-4xl md:text-[44px] font-semibold text-white leading-tight" data-i18n="work_title">
+                        주요 제작 사례 및 라인업
+                    </h2>
+                </div>
+                <p class="text-neutral-400 text-sm md:text-[15px] leading-relaxed max-w-md" data-i18n="work_desc">
+                    작품을 선택해 상세 기획 정보, 로그라인 및 예고 영상을 확인하세요. 모든 프로젝트는 책임 프로듀서가 전 과정을 총괄합니다.
+                </p>
+            </div>
+
+            <!-- 카테고리 필터 탭 -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 border-b border-white/10 reveal">
+                <div id="filter-tabs" class="flex flex-wrap items-center gap-2">
+                    <!-- JS 자동 생성 -->
+                </div>
+                <span id="project-count-label" class="text-xs font-medium text-neutral-400"></span>
+            </div>
+
+            <!-- 프로젝트 카드 그리드 (3열 대칭 레이아웃) -->
+            <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- JS 자동 생성 -->
+            </div>
+
+            <!-- 2026~ 차기 라인업 로드맵 테이블 -->
+            <div class="mt-20 md:mt-24 pt-14 border-t border-white/10 reveal">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-[11px] font-en-kicker font-semibold text-neutral-400">PRODUCTION SLATE</span>
+                        <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-white mt-2" data-i18n="slate_title">차기 라인업 로드맵 (2026~)</h3>
+                    </div>
+                    <a href="#contact" onclick="preselectInquiryType('ip')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white border border-white/25 hover:bg-white hover:text-ink px-4 py-2.5 rounded-lg transition-colors self-start sm:self-auto" data-i18n="slate_cta">
+                        투자 · 공동제작 문의 ↗
+                    </a>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-white/10 bg-darkSurface">
+                    <table class="w-full text-left border-collapse min-w-[600px]">
+                        <thead>
+                            <tr class="border-b border-white/10 text-[11px] font-en-kicker text-neutral-400">
+                                <th class="py-4 px-6 w-1/5 font-semibold" data-i18n="th_year">연도</th>
+                                <th class="py-4 px-6 w-3/5 font-semibold" data-i18n="th_content">콘텐츠</th>
+                                <th class="py-4 px-6 w-1/5 font-semibold" data-i18n="th_format">포맷 / 비고</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/10 text-sm">
+                            <tr class="hover:bg-white/[0.03] transition-colors">
+                                <td class="py-5 px-6 font-editorial font-semibold text-white text-lg align-top">2026</td>
+                                <td class="py-5 px-6 text-neutral-200 leading-relaxed">
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-3 py-1 rounded-md bg-brand text-white font-semibold text-xs sm:text-sm">&lt;내 아내의 밤을 부탁해&gt;</span>
+                                        <span class="px-3 py-1 rounded-md bg-white/10 text-neutral-100 font-medium text-xs sm:text-sm">&lt;망나니 재벌의 강압적 사랑&gt;</span>
+                                        <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-neutral-300 font-medium text-xs sm:text-sm">&lt;헌터와 사냥감&gt;</span>
+                                        <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-neutral-300 font-medium text-xs sm:text-sm">&lt;인연(가제)&gt;</span>
+                                        <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-neutral-300 font-medium text-xs sm:text-sm">&lt;아가씨(가제)&gt;</span>
+                                    </div>
+                                </td>
+                                <td class="py-5 px-6 text-xs sm:text-sm text-neutral-400 font-medium align-top" data-i18n="slate_2026_fmt">
+                                    <div>숏폼 (실사, FULL AI)</div>
+                                    <div>FMV (Game)</div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-white/[0.03] transition-colors">
+                                <td class="py-5 px-6 font-editorial font-semibold text-neutral-200 text-lg align-top">2027</td>
+                                <td class="py-5 px-6 text-white font-semibold" data-i18n="slate_2027_title">&lt;메리지 블루&gt;</td>
+                                <td class="py-5 px-6 text-xs sm:text-sm text-neutral-400 font-medium" data-i18n="slate_2027_fmt">미니시리즈</td>
+                            </tr>
+                            <tr class="hover:bg-white/[0.03] transition-colors">
+                                <td class="py-5 px-6 font-medium text-neutral-400 text-sm align-top" data-i18n="slate_etc_year">기타</td>
+                                <td class="py-5 px-6 text-white font-semibold" data-i18n="slate_etc_title">&lt;쓰레기 위성의 혜나&gt;</td>
+                                <td class="py-5 px-6 text-xs sm:text-sm text-neutral-400 font-medium" data-i18n="slate_etc_fmt">애니메이션 · 뮤지컬</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 02 / WHAT WE DO (4대 제작 사업 영역 — 1번만 기본 열림) ==================== -->
+    <section id="services" class="py-24 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                <!-- 좌측 고정 헤더 -->
+                <div class="lg:col-span-4 lg:sticky lg:top-28 lg:self-start reveal">
+                    <p class="text-[11px] font-en-kicker font-semibold text-brand mb-3">02 / WHAT WE DO</p>
+                    <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-ink leading-[1.2] mb-6" data-i18n="svc_title">
+                        어떤 콘텐츠가<br>필요하신가요?
+                    </h2>
+                    <p class="text-neutral-600 text-sm md:text-[15px] leading-[1.75] mb-8" data-i18n="svc_desc">
+                        CREAIVE는 드라마·영화 제작을 중심으로 생성형 AI, 숏폼 마이크로 드라마, 인터랙티브(FMV)까지 프로젝트별 최적화된 올인원 프로듀싱을 제공합니다.
+                    </p>
+                    <a href="#contact" class="inline-flex items-center gap-2 bg-ink hover:bg-brand text-white font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors">
+                        <span data-i18n="svc_cta">제작 범위 상담하기</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+
+                <!-- 우측 미니멀 라인 아코디언 -->
+                <div class="lg:col-span-8 divide-y divide-line border-t border-b border-line reveal">
+                    <!-- 01 DRAMA / MOVIE (기본 열림) -->
+                    <div class="accordion-item open py-6 md:py-8">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left group">
+                            <div class="flex items-baseline gap-5">
+                                <span class="font-editorial text-xs font-semibold text-brand">01</span>
+                                <div>
+                                    <h3 class="font-editorial text-2xl sm:text-[28px] font-semibold text-ink group-hover:text-brand transition-colors" data-i18n="svc_1_title">DRAMA / MOVIE</h3>
+                                    <p class="text-[11px] font-en-kicker text-neutral-400 mt-1">ORIGINAL PLANNING · OTT · GLOBAL IP</p>
+                                </div>
+                            </div>
+                            <span class="accordion-icon w-9 h-9 rounded-full border border-line flex items-center justify-center text-ink group-hover:border-ink shrink-0 text-lg leading-none">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner">
+                                <div class="pt-6 pl-0 sm:pl-9 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-neutral-700">
+                                    <div class="flex items-start gap-2.5 bg-surfaceAlt rounded-lg px-4 py-3.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+                                        <span data-i18n="svc_1_b1">드라마, 영화 오리지널 기획 및 제작</span>
+                                    </div>
+                                    <div class="flex items-start gap-2.5 bg-surfaceAlt rounded-lg px-4 py-3.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+                                        <span data-i18n="svc_1_b2">OTT 및 글로벌 플랫폼 맞춤 제작 대응</span>
+                                    </div>
+                                    <div class="flex items-start gap-2.5 bg-surfaceAlt rounded-lg px-4 py-3.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+                                        <span data-i18n="svc_1_b3">고부가가치 IP 확장 구조 설계</span>
+                                    </div>
+                                    <div class="flex items-start gap-2.5 bg-surfaceAlt rounded-lg px-4 py-3.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+                                        <span data-i18n="svc_1_b4">전문 프로듀서 책임 총괄 프로듀싱</span>
+                                    </div>
+                                </div>
+                                <div class="pt-5 pl-0 sm:pl-9">
+                                    <button type="button" onclick="filterAndScroll('series')" class="text-xs font-semibold text-brand hover:underline" data-i18n="svc_view_cases">관련 제작 사례 보기 ↗</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 02 AI CONTENT -->
+                    <div class="accordion-item py-6 md:py-8">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left group">
+                            <div class="flex items-baseline gap-5">
+                                <span class="font-editorial text-xs font-semibold text-neutral-400 group-hover:text-brand transition-colors">02</span>
+                                <div>
+                                    <h3 class="font-editorial text-2xl sm:text-[28px] font-semibold text-ink group-hover:text-brand transition-colors" data-i18n="svc_2_title">AI CONTENT</h3>
+                                    <p class="text-[11px] font-en-kicker text-neutral-400 mt-1">GENERATIVE AI · PREVIS AUTOMATION · HYBRID FILM</p>
+                                </div>
+                            </div>
+                            <span class="accordion-icon w-9 h-9 rounded-full border border-line flex items-center justify-center text-ink group-hover:border-ink shrink-0 text-lg leading-none">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner">
+                                <div class="pt-6 pl-0 sm:pl-9 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-neutral-700">
+                                    <div class="flex items-start gap-2.5 bg-surfaceAlt rounded-lg px-4 py-3.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+                                        <span data-i18n="svc_2_b1">생성형 AI 기반 오리지널 콘텐츠 제작</span>
+                                    </div>
+                                    <div class="flex items-start gap-2.5 bg-surfaceAlt rounded-lg px-4 py-3.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+                                        <span data-i18n="svc_2_b2">실사 결합 및 FULL AI 영상 프로덕션</span>
+                                    </div>
+                                    <div class="flex items-start gap-2.5 bg-surfaceAlt rounded-lg px-4 py-3.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+                                        <span data-i18n="svc_2_b3">프리뷰(Pre-vis) 자동화 솔루션 구축</span>
+                                    </div>
+                                    <div class="flex items-start gap-2.5 bg-surfaceAlt rounded-lg px-4 py-3.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+                                        <span data-i18n="svc_2_b4">AI 캐릭터 및 가상 배경 에셋 활용</span>
+                                    </div>
+                                </div>
+                                <div class="pt-5 pl-0 sm:pl-9">
+                                    <button type="button" onclick="filterAndScroll('ai')" class="text-xs font-semibold text-brand hover:underline" data-i18n="svc_view_cases">관련 제작 사례 보기 ↗</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 03 SHORT FORM -->
+                    <div class="accordion-item py-6 md:py-8">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left group">
+                            <div class="flex items-baseline gap-5">
+                                <span class="font-editorial text-xs font-semibold text-neutral-400 group-hover:text-brand transition-colors">03</span>
+                                <div>
+                                    <h3 class="font-editorial text-2xl sm:text-[28px] font-semibold text-ink group-hover:text-brand transition-colors" data-i18n="svc_3_title">SHORT FORM</h3>
+                                    <p class="text-[11px] font-en-kicker text-neutral-400 mt-1">MICRO DRAMA · VERTICAL FORMAT · GLOBAL MARKET</p>
+                                </div>
+                            </div>
+                            <span class="accordion-icon w-9 h-9 rounded-full border border-line flex items-center justify-center text-ink group-hover:border-ink shrink-0 text-lg leading-none">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner">
+                                <div class="pt-6 pl-0 sm:pl-9 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-neutral-700">
+                                    <div class="flex items-start gap-2.5 bg-surfaceAlt rounded-lg px-4 py-3.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+                                        <span data-i18n="svc_3_b1">글로벌 숏폼 플랫폼 특화 마이크로 드라마</span>
+                                    </div>
+                                    <div class="flex items-start gap-2.5 bg-surfaceAlt rounded-lg px-4 py-3.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+                                        <span data-i18n="svc_3_b2">모바일 세로형(9:16) 연출 및 빠른 호흡 설계</span>
+                                    </div>
+                                    <div class="flex items-start gap-2.5 bg-surfaceAlt rounded-lg px-4 py-3.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+                                        <span data-i18n="svc_3_b3">글로벌 TOP 1 흥행 검증 제작 노하우</span>
+                                    </div>
+                                    <div class="flex items-start gap-2.5 bg-surfaceAlt rounded-lg px-4 py-3.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+                                        <span data-i18n="svc_3_b4">현지화 및 글로벌 동시 유통 대응</span>
+                                    </div>
+                                </div>
+                                <div class="pt-5 pl-0 sm:pl-9">
+                                    <button type="button" onclick="filterAndScroll('shortform')" class="text-xs font-semibold text-brand hover:underline" data-i18n="svc_view_cases">관련 제작 사례 보기 ↗</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 04 INTERACTIVE -->
+                    <div class="accordion-item py-6 md:py-8">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left group">
+                            <div class="flex items-baseline gap-5">
+                                <span class="font-editorial text-xs font-semibold text-neutral-400 group-hover:text-brand transition-colors">04</span>
+                                <div>
+                                    <h3 class="font-editorial text-2xl sm:text-[28px] font-semibold text-ink group-hover:text-brand transition-colors" data-i18n="svc_4_title">INTERACTIVE</h3>
+                                    <p class="text-[11px] font-en-kicker text-neutral-400 mt-1">LIVE-ACTION FMV · CHOICE STORYTELLING · MULTI-PLATFORM</p>
+                                </div>
+                            </div>
+                            <span class="accordion-icon w-9 h-9 rounded-full border border-line flex items-center justify-center text-ink group-hover:border-ink shrink-0 text-lg leading-none">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner">
+                                <div class="pt-6 pl-0 sm:pl-9 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-neutral-700">
+                                    <div class="flex items-start gap-2.5 bg-surfaceAlt rounded-lg px-4 py-3.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+                                        <span data-i18n="svc_4_b1">실사 기반 인터랙티브 FMV(Full Motion Video) 제작</span>
+                                    </div>
+                                    <div class="flex items-start gap-2.5 bg-surfaceAlt rounded-lg px-4 py-3.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+                                        <span data-i18n="svc_4_b2">선택형 멀티 엔딩 스토리 아키텍처 설계</span>
+                                    </div>
+                                    <div class="flex items-start gap-2.5 bg-surfaceAlt rounded-lg px-4 py-3.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+                                        <span data-i18n="svc_4_b3">게임·영상 융합형 체험 콘텐츠 프로듀싱</span>
+                                    </div>
+                                    <div class="flex items-start gap-2.5 bg-surfaceAlt rounded-lg px-4 py-3.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+                                        <span data-i18n="svc_4_b4">PC·모바일·콘솔 멀티 플랫폼 동시 유통</span>
+                                    </div>
+                                </div>
+                                <div class="pt-5 pl-0 sm:pl-9">
+                                    <button type="button" onclick="filterAndScroll('interactive')" class="text-xs font-semibold text-brand hover:underline" data-i18n="svc_view_cases">관련 제작 사례 보기 ↗</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 03 / GLOBAL PRODUCTION (해외 프로젝트 한국 촬영 협업 — 단독 일원화) ==================== -->
+    <section id="global-production" class="py-24 md:py-32 bg-surfaceAlt border-y border-line">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch reveal">
+                <!-- 좌측: 현장 비주얼 -->
+                <div class="lg:col-span-5 relative min-h-[340px] lg:min-h-[540px] rounded-2xl overflow-hidden bg-darkCanvas group">
+                    <img
+                        id="global-prod-img"
+                        src=""
+                        alt="CREAIVE Korea On-Location Production Service"
+                        class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+
+                    <div class="absolute top-6 left-6 flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-md bg-brand text-white text-[10px] font-en-kicker font-semibold">
+                            SEOUL · BUSAN · JEJU
+                        </span>
+                    </div>
+
+                    <div class="absolute bottom-6 left-6 right-6 flex flex-wrap gap-2 text-[10px] font-en-kicker font-medium text-neutral-200">
+                        <span class="px-2.5 py-1 rounded bg-black/55 backdrop-blur-sm border border-white/15">LOCAL CREW</span>
+                        <span class="px-2.5 py-1 rounded bg-black/55 backdrop-blur-sm border border-white/15">PERMITS</span>
+                        <span class="px-2.5 py-1 rounded bg-black/55 backdrop-blur-sm border border-white/15">PRODUCTION SERVICE</span>
+                    </div>
+                </div>
+
+                <!-- 우측: 상세 서비스 안내 -->
+                <div class="lg:col-span-7 flex flex-col justify-center">
+                    <p class="text-[11px] font-en-kicker font-semibold text-brand mb-3">03 / GLOBAL PRODUCTION</p>
+                    <h2 class="font-editorial text-3xl sm:text-4xl md:text-[42px] font-semibold text-ink leading-[1.2] mb-5" data-i18n="gp_title">
+                        해외 프로젝트의 한국 촬영,<br>
+                        <span class="text-brand">CREAIVE</span>가 현장을 총괄합니다.
+                    </h2>
+                    <p class="text-neutral-600 text-sm sm:text-[15px] leading-[1.75] mb-10" data-i18n="gp_desc">
+                        글로벌 OTT, 해외 제작사, 브랜드의 한국 로케이션 촬영 및 국제 협업 프로덕션을 원스톱으로 지원합니다. 촬영지별 인력·장비 수배부터 행정·통역·현장 운영까지 검증된 프로듀서 조직이 프로젝트의 완성도를 책임집니다.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+                        <div class="rounded-xl bg-white border border-line p-5">
+                            <span class="text-[10px] font-en-kicker font-semibold text-brand">01 · LOCATIONS &amp; PERMITS</span>
+                            <h4 class="text-sm font-semibold text-ink mt-2 mb-1.5" data-i18n="gp_c1_t">로케이션 헌팅 · 촬영 허가</h4>
+                            <p class="text-xs text-neutral-600 leading-relaxed" data-i18n="gp_c1_d">서울 도심, 고궁·전통시장, 스튜디오 등 최적 로케이션 섭외 및 공식 촬영 허가 대행</p>
+                        </div>
+                        <div class="rounded-xl bg-white border border-line p-5">
+                            <span class="text-[10px] font-en-kicker font-semibold text-brand">02 · LOCAL CREW &amp; GEAR</span>
+                            <h4 class="text-sm font-semibold text-ink mt-2 mb-1.5" data-i18n="gp_c2_t">현지 스태프 · 장비 · 캐스팅</h4>
+                            <p class="text-xs text-neutral-600 leading-relaxed" data-i18n="gp_c2_d">드라마·영화 경력의 베테랑 촬영/조명/미술팀, 최신 시네마 장비 및 배우 캐스팅 수배</p>
+                        </div>
+                        <div class="rounded-xl bg-white border border-line p-5">
+                            <span class="text-[10px] font-en-kicker font-semibold text-brand">03 · VISA &amp; LOGISTICS</span>
+                            <h4 class="text-sm font-semibold text-ink mt-2 mb-1.5" data-i18n="gp_c3_t">비자 · 업체 계약 · 제작 행정</h4>
+                            <p class="text-xs text-neutral-600 leading-relaxed" data-i18n="gp_c3_d">해외 제작진 입국 비자, 현지 업체 계약, 숙박·차량 및 투명한 예산·회계 운영 지원</p>
+                        </div>
+                        <div class="rounded-xl bg-white border border-line p-5">
+                            <span class="text-[10px] font-en-kicker font-semibold text-brand">04 · ON-SET COORDINATION</span>
+                            <h4 class="text-sm font-semibold text-ink mt-2 mb-1.5" data-i18n="gp_c4_t">다국어 현장 통역 · 일정 총괄</h4>
+                            <p class="text-xs text-neutral-600 leading-relaxed" data-i18n="gp_c4_d">한국어·영어·중국어 커뮤니케이션 프로듀서 상주로 매끄러운 현장 진행 및 스케줄 관리</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="#contact" onclick="preselectInquiryType('global')" class="inline-flex items-center gap-2 bg-brand hover:bg-brandHover text-white font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors">
+                            <span data-i18n="gp_cta">한국 촬영 · 글로벌 협업 문의</span>
+                            <span>↗</span>
+                        </a>
+                        <span class="text-xs text-neutral-500 font-medium" data-i18n="gp_lang_note">KR · EN · CN 제작 상담 가능</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 04 / THE STUDIO (스튜디오 철학 · 포맷 확장 · 핵심 경쟁력 통합) ==================== -->
+    <section id="studio" class="py-24 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-20 md:space-y-24">
+            <!-- 스튜디오 소개 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 reveal">
+                <div class="lg:col-span-5">
+                    <p class="text-[11px] font-en-kicker font-semibold text-brand mb-3">04 / THE STUDIO</p>
+                    <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-ink leading-[1.2]" data-i18n="studio_title">
+                        콘텐츠 제작 집단,
+                    </h2>
+                    <div id="studio-logo-slot" class="mt-5 h-10 sm:h-11 flex items-center"></div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8 pt-2">
+                    <div class="border-t border-ink pt-5">
+                        <span class="text-[10px] font-en-kicker font-semibold text-brand" data-i18n="studio_sub1_tag">IDENTITY</span>
+                        <p class="mt-3 text-neutral-600 text-sm leading-[1.8]" data-i18n="studio_sub1_desc">
+                            CREAIVE는 드라마와 영화 제작을 기반으로 숏폼과 인터랙티브 콘텐츠까지 아우르는 세컨컬처 전문 콘텐츠 제작 집단입니다. 각 프로젝트는 전문 프로듀서 조직이 책임지고 이끌며, 이야기의 완성도와 확장 가능성을 동시에 설계합니다.
+                        </p>
+                    </div>
+                    <div class="border-t border-line pt-5">
+                        <span class="text-[10px] font-en-kicker font-semibold text-neutral-400" data-i18n="studio_sub2_tag">EXPERIENTIAL STORYTELLING</span>
+                        <p class="mt-3 text-neutral-600 text-sm leading-[1.8]" data-i18n="studio_sub2_desc">
+                            CREAIVE는 이야기가 일방적으로 전달되는 기존 콘텐츠 구조를 넘어, 선택하고 반응하며 참여하는 경험형 스토리텔링을 지향합니다. 드라마의 서사, AI 기술, 인터랙티브 구조를 결합하여 새로운 콘텐츠 언어를 만들어갑니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTENT EVOLUTION (메인컬처 → 넥스트 미디어 구조) -->
+            <div class="reveal">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-[11px] font-en-kicker font-semibold text-neutral-400">CONTENT EVOLUTION</span>
+                        <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-ink mt-2" data-i18n="evo_title">메인컬처에서 넥스트 미디어로</h3>
+                    </div>
+                    <p class="text-sm text-neutral-600 max-w-md" data-i18n="evo_desc">
+                        영화와 드라마의 제작 역량을 기반으로 차세대 포맷으로 확장되는 IP 제작 구조를 설계합니다.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-11 gap-5 items-center">
+                    <div class="lg:col-span-5 rounded-2xl border border-line bg-surfaceAlt p-8 md:p-9">
+                        <span class="text-[10px] font-en-kicker font-semibold text-neutral-400">FOUNDATION</span>
+                        <h4 class="font-editorial text-2xl sm:text-3xl font-semibold text-ink mt-2">FILM / DRAMA</h4>
+                        <p class="text-sm text-neutral-500 mt-1.5 mb-6" data-i18n="evo_left_sub">Main Culture Production Foundation</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3.5 py-1.5 rounded-md bg-white border border-line text-ink text-xs font-medium">Drama</span>
+                            <span class="px-3.5 py-1.5 rounded-md bg-white border border-line text-ink text-xs font-medium">Movie</span>
+                            <span class="px-3.5 py-1.5 rounded-md bg-white border border-line text-ink text-xs font-medium">Mini-Series</span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-1 flex justify-center">
+                        <div class="w-10 h-10 rounded-full border border-line bg-white text-ink flex items-center justify-center rotate-90 lg:rotate-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 rounded-2xl bg-darkCanvas p-8 md:p-9 text-white">
+                        <span class="text-[10px] font-en-kicker font-semibold text-neutral-400">EXPANSION</span>
+                        <h4 class="font-editorial text-2xl sm:text-3xl font-semibold text-white mt-2">NEXT MEDIA</h4>
+                        <p class="text-sm text-neutral-400 mt-1.5 mb-6" data-i18n="evo_right_sub">IP Expansion &amp; New Content Format</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3.5 py-1.5 rounded-md bg-white/10 border border-white/15 text-white text-xs font-medium">Generative AI</span>
+                            <span class="px-3.5 py-1.5 rounded-md bg-white/10 border border-white/15 text-white text-xs font-medium">Short-Form</span>
+                            <span class="px-3.5 py-1.5 rounded-md bg-white/10 border border-white/15 text-white text-xs font-medium">Interactive FMV</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CORE DIRECTION & COMPETITIVENESS -->
+            <div class="space-y-14 reveal">
+                <!-- 4대 핵심 방향성 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="border-t-2 border-brand pt-5">
+                        <span class="font-editorial text-xs font-semibold text-brand">01</span>
+                        <h4 class="text-base font-semibold text-ink mt-2 mb-2" data-i18n="dir_1_t">고부가가치 IP 중심</h4>
+                        <p class="text-xs text-neutral-600 leading-relaxed" data-i18n="dir_1_d">오리지널 IP 기획을 중심으로 다양한 포맷으로 확장 가능한 서사를 구축합니다.</p>
+                    </div>
+                    <div class="border-t border-line pt-5">
+                        <span class="font-editorial text-xs font-semibold text-neutral-400">02</span>
+                        <h4 class="text-base font-semibold text-ink mt-2 mb-2" data-i18n="dir_2_t">자체 제작 파이프라인</h4>
+                        <p class="text-xs text-neutral-600 leading-relaxed" data-i18n="dir_2_d">기획부터 제작·후반·유통까지 인하우스 파이프라인으로 수익성과 퀄리티를 강화합니다.</p>
+                    </div>
+                    <div class="border-t border-line pt-5">
+                        <span class="font-editorial text-xs font-semibold text-neutral-400">03</span>
+                        <h4 class="text-base font-semibold text-ink mt-2 mb-2" data-i18n="dir_3_t">IP·플랫폼 중심 구조</h4>
+                        <p class="text-xs text-neutral-600 leading-relaxed" data-i18n="dir_3_d">단순 외주 중심에서 벗어나 IP 보유와 플랫폼 파트너십 기반의 지속 가능한 구조를 만듭니다.</p>
+                    </div>
+                    <div class="border-t border-line pt-5">
+                        <span class="font-editorial text-xs font-semibold text-neutral-400">04</span>
+                        <h4 class="text-base font-semibold text-ink mt-2 mb-2" data-i18n="dir_4_t">글로벌 확장형 설계</h4>
+                        <p class="text-xs text-neutral-600 leading-relaxed" data-i18n="dir_4_d">기획 단계부터 글로벌 OTT·숏폼·게임 시장을 겨냥한 확장형 콘텐츠를 설계합니다.</p>
+                    </div>
+                </div>
+
+                <!-- 3대 제작 경쟁력 -->
+                <div class="rounded-2xl border border-line bg-surfaceAlt p-8 sm:p-10 md:p-12">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 mb-8 border-b border-line">
+                        <div>
+                            <span class="text-[11px] font-en-kicker font-semibold text-brand">COMPETITIVENESS</span>
+                            <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-ink mt-2" data-i18n="comp_title">프로젝트에 최적화된 제작 경쟁력</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-neutral-600 max-w-md" data-i18n="comp_desc">
+                            고정된 제작 방식에 얽매이지 않고 프로젝트별로 최적화된 제작 구조를 설계하여 다양한 포맷에 빠르게 대응합니다.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="space-y-2.5">
+                            <span class="text-[10px] font-en-kicker font-semibold text-brand">VALUE CHAIN</span>
+                            <h4 class="font-editorial text-xl font-semibold text-ink" data-i18n="comp_1_h">All-in-One In-house</h4>
+                            <p class="text-xs font-medium text-neutral-500" data-i18n="comp_1_s">기획 → 제작 → 후반 → 유통</p>
+                            <p class="text-sm text-neutral-600 leading-[1.75] pt-1" data-i18n="comp_1_d">
+                                전 제작 공정을 아우르는 자체 인하우스 파이프라인을 보유하여 빠르고 일관된 품질을 구현합니다.
+                            </p>
+                        </div>
+                        <div class="space-y-2.5 md:border-l md:border-line md:pl-8">
+                            <span class="text-[10px] font-en-kicker font-semibold text-brand">MAN POWER</span>
+                            <h4 class="font-editorial text-xl font-semibold text-ink" data-i18n="comp_2_h">프로듀서 중심 제작 구조</h4>
+                            <p class="text-xs font-medium text-neutral-500" data-i18n="comp_2_s">다수 프로젝트 동시 운영</p>
+                            <p class="text-sm text-neutral-600 leading-[1.75] pt-1" data-i18n="comp_2_d">
+                                축적된 제작 경험을 지닌 전문 프로듀서 조직이 각 프로젝트를 책임지고 이끌며 다수 라인업을 동시 가동합니다.
+                            </p>
+                        </div>
+                        <div class="space-y-2.5 md:border-l md:border-line md:pl-8">
+                            <span class="text-[10px] font-en-kicker font-semibold text-brand">EXPANSION</span>
+                            <h4 class="font-editorial text-xl font-semibold text-ink" data-i18n="comp_3_h">글로벌 확장형 IP 전략</h4>
+                            <p class="text-xs font-medium text-neutral-500" data-i18n="comp_3_s">AI · 숏폼 · 인터랙티브 확장</p>
+                            <p class="text-sm text-neutral-600 leading-[1.75] pt-1" data-i18n="comp_3_d">
+                                글로벌 파트너십을 기반으로 공동 제작을 활성화하고, 하나의 IP를 다중 포맷으로 확장합니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ORIGINAL IP 공동제작 배너 (단색 딥 오션 블루) -->
+                <div class="rounded-2xl bg-brand p-8 sm:p-10 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div>
+                        <span class="text-[11px] font-en-kicker font-semibold text-white/70">ORIGINAL IP · CO-PRODUCTION</span>
+                        <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-white mt-2" data-i18n="ip_banner_title">오리지널 콘텐츠 개발 · 공동제작</h3>
+                        <p class="text-sm text-white/85 mt-2" data-i18n="ip_banner_desc">
+                            CREAIVE의 오리지널 IP 프로젝트, 글로벌 공동제작 및 플랫폼 협업을 논의하고 싶다면 언제든 연락해주세요.
+                        </p>
+                    </div>
+                    <a href="#contact" onclick="preselectInquiryType('ip')" class="inline-flex items-center justify-center gap-2 bg-white text-ink hover:bg-neutral-100 font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors shrink-0">
+                        <span data-i18n="ip_banner_cta">공동제작 문의</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 05 / CONTACT (문의 섹션) ==================== -->
+    <section id="contact" class="py-24 md:py-32 bg-surfaceAlt border-t border-line">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                <!-- 좌측: 연락처 · 주소 · 면책 고지 -->
+                <div class="lg:col-span-5 flex flex-col justify-between gap-10 reveal">
+                    <div>
+                        <p class="text-[11px] font-en-kicker font-semibold text-brand mb-3">05 / CONTACT</p>
+                        <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-ink mb-6" data-i18n="contact_title">
+                            제작 문의
+                        </h2>
+
+                        <div class="mb-6">
+                            <a id="contact-email-link" href="mailto:creaive@creaive.co.kr" class="inline-flex items-center gap-2 font-editorial text-2xl sm:text-3xl font-semibold text-brand hover:text-brandHover transition-colors break-all">
+                                <span id="contact-email-text">creaive@creaive.co.kr</span>
+                                <span class="text-xl">↗</span>
+                            </a>
+                            <div class="mt-3">
+                                <button type="button" onclick="copyEmail()" class="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-700 hover:text-white bg-white hover:bg-ink border border-line rounded-lg px-3.5 py-2 transition-colors">
+                                    <span data-i18n="copy_email">이메일 주소 복사</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <p class="text-neutral-600 text-sm sm:text-[15px] leading-[1.75] mb-10" data-i18n="contact_intro">
+                            어떤 이야기를 만들고 싶으신가요? 아직 구상 중이어도 괜찮습니다. 드라마·영화, 숏폼, AI, 인터랙티브, 한국 촬영 협업까지 필요한 단계부터 함께 이야기해보세요.
+                        </p>
+
+                        <div class="space-y-5 border-t border-line pt-8 text-sm">
+                            <div>
+                                <span class="block text-[10px] font-en-kicker font-semibold text-neutral-400 mb-1" data-i18n="lbl_office">SEOUL OFFICE</span>
+                                <p class="text-ink font-semibold leading-relaxed" data-i18n="val_office">서울특별시 강남구 강남대로132길 28 (논현동), 6층</p>
+                                <p class="text-xs text-neutral-500 mt-1">6F, 28, Gangnam-daero 132-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-en-kicker font-semibold text-neutral-400 mb-1">WEBSITE</span>
+                                <a href="https://creaive.co.kr" target="_blank" rel="noopener noreferrer" class="text-ink font-semibold hover:text-brand transition-colors">
+                                    creaive.co.kr ↗
+                                </a>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-en-kicker font-semibold text-neutral-400 mb-1" data-i18n="lbl_lang_support">CONSULTATION LANGUAGES</span>
+                                <p class="text-neutral-700 font-medium" data-i18n="val_lang_support">한국어 · English · 简体中文 상담 가능</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 비요청 자료 제출 면책 고지 -->
+                    <div class="rounded-xl border border-line bg-white p-5 text-xs text-neutral-500 leading-relaxed">
+                        <h4 class="font-semibold text-ink mb-2" data-i18n="disclaimer_title">비요청 자료 제출에 대한 면책 고지</h4>
+                        <p data-i18n="disclaimer_body">
+                            당사는 사전 요청되지 않은 시나리오(대본), 콘셉트 등 일체의 창작물이나 아이디어를 검토하거나 수락하지 않음을 양지하시기 바랍니다. 사전 협의 없이 이메일이나 문의 폼을 통해 수신된 모든 자료는 검토 없이 즉시 파기되며, 당사는 이에 대한 비밀유지나 보상의 의무를 지지 않습니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 우측: 프로젝트 문의 폼 -->
+                <div class="lg:col-span-7 reveal" style="transition-delay: 0.08s;">
+                    <div class="rounded-2xl border border-line bg-white p-6 sm:p-8 md:p-10">
+                        <div class="mb-8">
+                            <h3 class="font-editorial text-2xl font-semibold text-ink" data-i18n="form_title">프로젝트 이야기</h3>
+                            <p class="text-sm text-neutral-500 mt-1.5" data-i18n="form_subtitle">이름·이메일·문의 내용만 입력하면 바로 전송할 수 있습니다.</p>
+                        </div>
+
+                        <form id="inquiry-form" class="space-y-6" onsubmit="handleInquirySubmit(event)">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="inq-name" class="block text-xs font-semibold text-neutral-700 mb-2">
+                                        <span data-i18n="f_name">이름 (회사)</span> <span class="text-brand">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="inq-name"
+                                        required
+                                        data-i18n-placeholder="ph_name"
+                                        placeholder="성함 또는 회사명"
+                                        class="w-full rounded-lg bg-surfaceAlt border border-line px-4 py-3 text-sm text-ink placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
+                                    >
+                                </div>
+                                <div>
+                                    <label for="inq-email" class="block text-xs font-semibold text-neutral-700 mb-2">
+                                        <span data-i18n="f_email">이메일</span> <span class="text-brand">*</span>
+                                    </label>
+                                    <input
+                                        type="email"
+                                        id="inq-email"
+                                        required
+                                        data-i18n-placeholder="ph_email"
+                                        placeholder="name@company.com"
+                                        class="w-full rounded-lg bg-surfaceAlt border border-line px-4 py-3 text-sm text-ink placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- 제작 유형 선택 칩 -->
+                            <div>
+                                <span class="block text-xs font-semibold text-neutral-700 mb-2.5" data-i18n="f_type">제작 유형 (선택)</span>
+                                <div id="type-chips" class="flex flex-wrap gap-2">
+                                    <button type="button" class="type-chip px-3.5 py-2 rounded-lg border border-line bg-white text-xs font-medium text-neutral-700 hover:border-ink transition-colors" data-type="drama" data-i18n="chip_drama">드라마 · 영화</button>
+                                    <button type="button" class="type-chip px-3.5 py-2 rounded-lg border border-line bg-white text-xs font-medium text-neutral-700 hover:border-ink transition-colors" data-type="shortform" data-i18n="chip_short">숏폼 드라마</button>
+                                    <button type="button" class="type-chip px-3.5 py-2 rounded-lg border border-line bg-white text-xs font-medium text-neutral-700 hover:border-ink transition-colors" data-type="ai" data-i18n="chip_ai">AI 영상 콘텐츠</button>
+                                    <button type="button" class="type-chip px-3.5 py-2 rounded-lg border border-line bg-white text-xs font-medium text-neutral-700 hover:border-ink transition-colors" data-type="interactive" data-i18n="chip_fmv">인터랙티브 (FMV)</button>
+                                    <button type="button" class="type-chip px-3.5 py-2 rounded-lg border border-line bg-white text-xs font-medium text-neutral-700 hover:border-ink transition-colors" data-type="global" data-i18n="chip_global">글로벌 제작 · 한국 촬영</button>
+                                    <button type="button" class="type-chip px-3.5 py-2 rounded-lg border border-line bg-white text-xs font-medium text-neutral-700 hover:border-ink transition-colors" data-type="ip" data-i18n="chip_ip">오리지널 IP · 공동제작</button>
+                                    <button type="button" class="type-chip px-3.5 py-2 rounded-lg border border-line bg-white text-xs font-medium text-neutral-700 hover:border-ink transition-colors" data-type="other" data-i18n="chip_other">기타 · 상담 후 결정</button>
+                                </div>
+                            </div>
+
+                            <!-- 희망 일정 & 예산 범위 -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="inq-schedule" class="block text-xs font-semibold text-neutral-700 mb-2" data-i18n="f_schedule">희망 일정 (선택)</label>
+                                    <input
+                                        type="text"
+                                        id="inq-schedule"
+                                        data-i18n-placeholder="ph_schedule"
+                                        placeholder="예: 2026년 하반기 / 협의 가능"
+                                        class="w-full rounded-lg bg-surfaceAlt border border-line px-4 py-3 text-sm text-ink placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
+                                    >
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="inq-budget" class="text-xs font-semibold text-neutral-700" data-i18n="f_budget">예산 범위 (선택)</label>
+                                        <div class="flex items-center gap-1 text-[11px] font-medium">
+                                            <button type="button" class="currency-btn px-2 py-0.5 rounded bg-ink text-white font-semibold" data-currency="KRW ₩">KRW</button>
+                                            <button type="button" class="currency-btn px-2 py-0.5 rounded text-neutral-500 hover:text-ink" data-currency="USD $">USD</button>
+                                            <button type="button" class="currency-btn px-2 py-0.5 rounded text-neutral-500 hover:text-ink" data-currency="CNY ¥">CNY</button>
+                                        </div>
+                                    </div>
+                                    <input
+                                        type="text"
+                                        id="inq-budget"
+                                        data-i18n-placeholder="ph_budget"
+                                        placeholder="예: 협의 후 결정"
+                                        class="w-full rounded-lg bg-surfaceAlt border border-line px-4 py-3 text-sm text-ink placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- 문의 내용 -->
+                            <div>
+                                <label for="inq-message" class="block text-xs font-semibold text-neutral-700 mb-2">
+                                    <span data-i18n="f_message">문의 내용</span> <span class="text-brand">*</span>
+                                </label>
+                                <textarea
+                                    id="inq-message"
+                                    rows="5"
+                                    required
+                                    data-i18n-placeholder="ph_message"
+                                    placeholder="프로젝트 개요, 협업 형태, 궁금한 점 등을 자유롭게 남겨주세요."
+                                    class="w-full rounded-lg bg-surfaceAlt border border-line px-4 py-3 text-sm text-ink placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-brand focus:ring-1 focus:ring-brand transition-colors resize-none"
+                                ></textarea>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                                <p class="text-xs text-neutral-500" data-i18n="f_privacy">보내주신 정보는 문의 답변에만 사용합니다.</p>
+                                <button
+                                    type="submit"
+                                    id="submit-btn"
+                                    class="inline-flex items-center justify-center gap-2 bg-brand hover:bg-brandHover text-white font-semibold text-sm px-7 py-3.5 rounded-lg transition-colors"
+                                >
+                                    <span data-i18n="f_submit">문의 보내기</span>
+                                    <span>↗</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-line bg-white py-12">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-line">
+                <div>
+                    <div id="footer-logo-slot" class="h-8 flex items-center"></div>
+                    <p class="text-xs sm:text-sm text-neutral-500 mt-2.5" data-i18n="footer_tagline">
+                        드라마 · 영화 · 숏폼 · 생성형 AI · 인터랙티브 · 글로벌 제작 스튜디오
+                    </p>
+                </div>
+                <a href="#top" class="inline-flex items-center gap-2 self-start md:self-auto text-[11px] font-en-kicker font-semibold text-neutral-600 hover:text-white bg-surfaceAlt hover:bg-ink border border-line rounded-lg px-4 py-2.5 transition-colors">
+                    <span>BACK TO TOP</span>
+                    <span>↑</span>
+                </a>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-neutral-500">
+                <p>&copy; 2026 CREAIVE Inc. All rights reserved.</p>
+                <p class="font-en-kicker text-[10px]">WE CREATE STORIES THAT INTERACT</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 프로젝트 상세 모달 ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-white shadow-2xl">
+            <button type="button" onclick="closeProjectModal()" aria-label="닫기" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-lg bg-white/95 hover:bg-ink text-ink hover:text-white border border-line flex items-center justify-center transition-colors">
+                ✕
+            </button>
+            <div class="grid grid-cols-1 md:grid-cols-12">
+                <div class="md:col-span-5 bg-darkCanvas relative min-h-[280px] flex flex-col justify-center">
+                    <div id="modal-media-box" class="w-full h-full"></div>
+                </div>
+                <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span id="modal-badge" class="px-2.5 py-1 rounded-md bg-brand text-white text-xs font-semibold"></span>
+                            <span id="modal-year" class="text-[11px] font-en-kicker font-semibold text-neutral-400"></span>
+                        </div>
+                        <h3 id="modal-title" class="font-editorial text-2xl sm:text-3xl font-semibold text-ink leading-tight"></h3>
+                        <p id="modal-subtitle" class="text-sm text-neutral-500 mt-1"></p>
+
+                        <div id="modal-meta" class="mt-5 space-y-2 text-xs sm:text-sm text-neutral-700 bg-surfaceAlt border border-line rounded-xl p-4"></div>
+
+                        <div class="mt-5">
+                            <span class="block text-[10px] font-en-kicker font-semibold text-brand mb-2" data-i18n="modal_overview">OVERVIEW / LOGLINE</span>
+                            <p id="modal-desc" class="text-sm text-neutral-600 leading-[1.8]"></p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-line">
+                        <a href="#contact" onclick="inquireFromModal()" class="inline-flex items-center gap-2 bg-brand hover:bg-brandHover text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-lg transition-colors">
+                            <span data-i18n="modal_inquire">이 프로젝트 관련 문의하기</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 단독 동영상 플레이어 모달 ==================== -->
+    <div id="video-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-sm">
+        <div class="relative w-full max-w-4xl rounded-2xl overflow-hidden bg-black shadow-2xl border border-white/15">
+            <button type="button" onclick="closeVideoModal()" aria-label="닫기" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-lg bg-white/95 hover:bg-brand text-ink hover:text-white flex items-center justify-center transition-colors">
+                ✕
+            </button>
+            <div id="video-modal-container" class="aspect-video w-full bg-black"></div>
+        </div>
+    </div>
+
+    <!-- ==================== 토스트 알림 ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] hidden items-center gap-2.5 bg-ink text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-lg shadow-xl border border-white/10">
+        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+        <span id="toast-text"></span>
+    </div>
+
+    <script>
+        /* ============================================================================
+           ✅ [수정 가능한 영역 — 로고, 미디어, 폼 연동, 작품 데이터]
+           ============================================================================ */
+
+        const SITE_MEDIA_CONFIG = {
+            // [1] 회사 로고 파일 경로 (비워두면 CREAIVE 고해상도 벡터 로고 자동 표시)
+            logoImageUrl: '',
+
+            // [2] 문의 받을 회사 이메일 주소
+            contactEmail: 'creaive@creaive.co.kr',
+
+            // [3] 정식 오픈용 웹 폼 엔드포인트 (예: Formspree 'https://formspree.io/f/xxxxxx')
+            //     비워두면('') 기본 mailto 방식으로 동작하고, URL을 넣으면 웹에서 바로 제출됩니다.
+            formEndpoint: '',
+
+            // [4] 메인 상단(Hero) 시네마 배너 이미지 주소
+            heroBannerImage: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1800&q=85',
+
+            // [5] 메인 상단 배너 자동재생 MP4 동영상 경로 (비워두면 위 이미지 표시)
+            heroBackgroundVideo: '',
+
+            // [6] 메인 상단 배너 우측 버튼 클릭 시 재생할 쇼릴 영상 (유튜브 또는 MP4)
+            heroShowreelVideo: '',
+
+            // [7] '03 / GLOBAL PRODUCTION' 한국 촬영 협업 현장 이미지
+            globalProductionImage: 'https://images.unsplash.com/photo-1517154421773-0529f29ea451?auto=format&fit=crop&w=1200&q=85',
+        };
+
+        // [8] 주요 제작 사례 (3×2 대칭 그리드)
+        //     - category: 'shortform' | 'interactive' | 'series' | 'ai'
+        //     - videoUrl: 유튜브 링크 또는 MP4 경로 입력 시 모달에서 바로 재생
+        const PROJECTS_DATA = [
+            {
+                id: 1,
+                category: 'shortform',
+                year: 'ON AIR',
+                poster: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=85',
+                videoUrl: '',
+                status: { kr: 'On Air · 글로벌 TOP 1', en: 'On Air · Global TOP 1', cn: '热播中 · 全球 TOP 1' },
+                title: { kr: '플라이 어게인', en: 'Fly Again (He Took a Mistress)', cn: 'Fly Again（再次飞翔）' },
+                subtitle: { kr: 'GoodShort 오리지널 시리즈', en: 'GoodShort Original Series', cn: 'GoodShort 原创短剧系列' },
+                format: { kr: '글로벌 숏폼 마이크로 드라마', en: 'Global Short-Form Micro Drama', cn: '全球竖屏微短剧' },
+                role: { kr: '기획 · 연출 · 제작 총괄', en: 'Planning · Direction · Full Production', cn: '企划 · 导演 · 全流程制作' },
+                desc: {
+                    kr: '글로벌 숏폼 플랫폼 GoodShort 오리지널 시리즈로 공개되어 글로벌 차트 TOP 1을 기록한 CREAIVE의 대표 흥행작입니다. 빠른 전개와 강렬한 감정선으로 글로벌 시청자를 사로잡았습니다.',
+                    en: 'A flagship GoodShort Original short-form drama produced by CREAIVE that reached Global #1. Captivating worldwide audiences with high-stakes aviation romance and rapid pacing.',
+                    cn: '作为 GoodShort 原创短剧上线并登顶全球榜单 TOP 1 的 CREAIVE 代表作，以紧凑高能的剧情和细腻情感征服海外观众。'
+                }
+            },
+            {
+                id: 2,
+                category: 'shortform',
+                year: 'IN PRODUCTION',
+                poster: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=800&q=85',
+                videoUrl: '',
+                status: { kr: 'In Production', en: 'In Production', cn: '制作中' },
+                title: { kr: '망나니 아빠 길들이기', en: 'Reborn as a Kingmaker of My Useless Chaebol Dad', cn: '驯服纨绔财阀老爸' },
+                subtitle: { kr: 'GoodShort 오리지널 시리즈', en: 'GoodShort Original Series', cn: 'GoodShort 原创短剧系列' },
+                format: { kr: '글로벌 숏폼 드라마 · 가족/판타지', en: 'Global Short-Form Drama · Fantasy/Comedy', cn: '全球竖屏微短剧 · 奇幻喜剧' },
+                role: { kr: '기획 · 프로듀싱 · 제작', en: 'Planning · Producing · Production', cn: '企划 · 制片 · 制作' },
+                desc: {
+                    kr: '철없는 재벌 아빠를 개조하기 위해 나선 천재 딸의 유쾌하고 따뜻한 성장기를 그린 글로벌 숏폼 드라마입니다. K-드라마 특유의 감성과 글로벌 트렌드를 결합해 제작 중입니다.',
+                    en: 'A heartwarming and witty global short-form drama following a clever young daughter on a mission to reform her reckless chaebol father, blending K-drama charm with mobile-first storytelling.',
+                    cn: '讲述鬼马天才女儿改造顽劣财阀老爸的爆笑温情故事，融合韩剧质感与全球短剧节奏，正在火热制作中。'
+                }
+            },
+            {
+                id: 3,
+                category: 'shortform',
+                year: '2026 UPCOMING',
+                poster: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=85',
+                videoUrl: '',
+                status: { kr: 'In Development · 2026', en: 'In Development · 2026', cn: '开发筹备中 · 2026' },
+                title: { kr: '내 아내의 밤을 부탁해', en: 'Queen of the Night', cn: '拜托了，我妻子的夜晚' },
+                subtitle: { kr: '작가 문지영 (넷플릭스 퀸메이커)', en: 'Writer Moon Ji-young (Queenmaker)', cn: '编剧 文智英（Netflix《造后者》）' },
+                format: { kr: '1~2분 × 50부작 · 성인 치정 복수극', en: '1-2 min × 50 eps · Revenge Thriller', cn: '1~2分钟 × 50集 · 成人复仇爽剧' },
+                role: { kr: '오리지널 IP 기획 · 제작', en: 'Original IP Development · Production', cn: '原创 IP 开发 · 制作' },
+                desc: {
+                    kr: '시가총액 7조 IT 그룹 CEO 도진은 질린 아내를 돈 한 푼 안 주고 치워버리기 위해 일란성 쌍둥이 동생을 고용해 아내를 유혹하게 한다. 같은 얼굴의 다른 남자 앞에서 완전히 다른 여자로 깨어나는 아내를 보며 도진은 뒤늦게 미쳐가고, 그가 깔아놓은 게임판은 끝내 자신을 무너뜨리는 덫이 된다.',
+                    en: 'To divorce his wife without losing a penny, a 7-trillion-won IT CEO hires his identical twin brother to seduce her. Watching her awaken into a completely different woman before a man with his own face, he falls into obsession—only to realize his game has become his own trap.',
+                    cn: '市值7万亿的IT集团CEO为净身出户甩掉厌倦的妻子，雇佣同卵双胞胎弟弟去诱惑她。然而看着妻子在另一张相同面孔前彻底觉醒蜕变，他反而陷入疯狂，亲手设下的局最终成为吞噬自己的陷阱。'
+                }
+            },
+            {
+                id: 4,
+                category: 'interactive',
+                year: '2026 UPCOMING',
+                poster: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=85',
+                videoUrl: '',
+                status: { kr: 'Upcoming Project · FMV', en: 'Upcoming Project · Interactive', cn: '即将推出 · 互动影游' },
+                title: { kr: 'PLAY ME', en: 'PLAY ME', cn: 'PLAY ME' },
+                subtitle: { kr: '실사 기반 인터랙티브 프로젝트', en: 'Live-Action Interactive Project', cn: '真人互动影视项目' },
+                format: { kr: '선택형 인터랙티브 FMV · 넥스트 미디어', en: 'Interactive Choice FMV · Next Media', cn: '多分支互动影游 FMV · 次世代媒体' },
+                role: { kr: '오리지널 IP 기획 · 인터랙티브 구조 설계', en: 'Original IP · Interactive Narrative Design', cn: '原创 IP · 互动叙事架构设计' },
+                desc: {
+                    kr: '시청자의 선택이 매 순간 인물의 관계와 결말을 바꾸는 경험형 스토리텔링 프로젝트입니다. 시네마틱 실사 영상과 게임적 상호작용을 결합해 차세대 콘텐츠 언어를 제시합니다.',
+                    en: 'An experiential storytelling project where every audience choice reshapes relationships and endings—fusing cinematic live-action cinematography with interactive game mechanics.',
+                    cn: '观众的每一次选择都将改写人物关系与结局的沉浸式体验项目，融合电影级实拍画面与游戏互动机制。'
+                }
+            },
+            {
+                id: 5,
+                category: 'series',
+                year: '2027 LINEUP',
+                poster: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=85',
+                videoUrl: '',
+                status: { kr: '2027 미니시리즈 라인업', en: '2027 Mini-Series Slate', cn: '2027 迷你剧片单' },
+                title: { kr: '메리지 블루', en: 'Marriage Blue', cn: '婚前忧郁 (Marriage Blue)' },
+                subtitle: { kr: '오리지널 미니시리즈', en: 'Original Drama Mini-Series', cn: '原创迷你电视剧' },
+                format: { kr: 'OTT · 글로벌 미니시리즈', en: 'OTT · Global Mini-Series', cn: 'OTT · 全球迷你剧' },
+                role: { kr: '오리지널 기획 · 제작', en: 'Original Development · Production', cn: '原创企划 · 制作' },
+                desc: {
+                    kr: '결혼을 앞둔 현대인들의 솔직한 불안과 사랑, 선택의 이면을 섬세하게 그려내는 CREAIVE의 2027년 핵심 오리지널 미니시리즈 프로젝트입니다.',
+                    en: 'CREAIVE’s flagship 2027 original mini-series exploring the raw emotions, hidden doubts, and turning points of modern couples standing on the threshold of marriage.',
+                    cn: '细腻刻画现代人在步入婚姻前夕的真实焦虑、爱意与抉择，是 CREAIVE 2027 年核心原创迷你剧项目。'
+                }
+            },
+            {
+                id: 6,
+                category: 'ai',
+                year: 'AI · MULTI-IP',
+                poster: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=85',
+                videoUrl: '',
+                status: { kr: 'AI 애니메이션 · 뮤지컬 IP', en: 'AI Animation · Musical IP', cn: 'AI 动画 · 音乐剧 IP' },
+                title: { kr: '쓰레기 위성의 혜나', en: 'Hyena of the Trash Satellite', cn: '垃圾卫星的慧娜' },
+                subtitle: { kr: '생성형 AI 기반 크로스미디어 IP', en: 'Generative AI Cross-Media IP', cn: '生成式 AI 跨媒介原创 IP' },
+                format: { kr: 'AI 애니메이션 · 뮤지컬 확장 IP', en: 'AI Animation · Musical IP Expansion', cn: 'AI 动画 · 音乐剧跨界 IP' },
+                role: { kr: 'AI 파이프라인 제작 · IP 확장 설계', en: 'AI Pipeline Production · IP Expansion', cn: 'AI 管线制作 · IP 扩展设计' },
+                desc: {
+                    kr: '생성형 AI 영상 기술과 독창적인 SF 세계관을 결합해 애니메이션과 무대 뮤지컬로 동시 확장하는 CREAIVE의 차세대 멀티 포맷 IP 프로젝트입니다.',
+                    en: 'A next-generation multi-format IP combining generative AI visuals with an imaginative sci-fi universe, expanding seamlessly across animation and live musical theatre.',
+                    cn: '结合生成式 AI 影像技术与独创科幻世界观，同步拓展动画与舞台音乐剧的次世代多形态原创 IP。'
+                }
+            }
+        ];
+
+        /* ============================================================================
+           ⛔ [시스템 동작 코드]
+           ============================================================================ */
+
+        let currentLang = 'kr';
+        let currentCategory = 'all';
+        let selectedCurrency = 'KRW ₩';
+        let activeModalProjectId = null;
+
+        function createCreaiveLogoMarkup(isLarge) {
+            if (SITE_MEDIA_CONFIG.logoImageUrl && SITE_MEDIA_CONFIG.logoImageUrl.trim() !== '') {
+                const hClass = isLarge ? 'h-10 sm:h-11' : 'h-8 md:h-9';
+                return `<img src="${SITE_MEDIA_CONFIG.logoImageUrl}" alt="CREAIVE" class="${hClass} w-auto object-contain">`;
+            }
+            const hClass = isLarge ? 'h-10 sm:h-11' : 'h-8 md:h-9';
+            return `
+                <svg viewBox="0 0 340 74" class="${hClass} w-auto select-none" role="img" aria-label="CREAIVE — WE CREATE STORIES THAT INTERACT" xmlns="http://www.w3.org/2000/svg">
+                    <g fill="#0F4B73">
+                        <text x="208" y="51" text-anchor="end" font-family="'Montserrat', 'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="54" letter-spacing="1">CREA</text>
+                        <circle cx="218" cy="11.5" r="6.2" />
+                        <rect x="212.6" y="21.5" width="10.8" height="29.5" rx="0.8" />
+                        <text x="226" y="51" text-anchor="start" font-family="'Montserrat', 'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="54" letter-spacing="1">VE</text>
+                        <text x="169" y="69" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Montserrat', sans-serif" font-weight="500" font-size="11" letter-spacing="4.35">WE CREATE STORIES THAT INTERACT</text>
+                    </g>
+                </svg>
+            `;
+        }
+
+        const I18N = {
+            kr: {
+                nav_work: '제작 사례', nav_services: '사업 영역', nav_global: '한국 촬영 · 글로벌',
+                nav_studio: '스튜디오 소개', nav_contact: '제작 문의 ↗', nav_cta: '프로젝트 문의',
+                hero_eyebrow: 'NEXT-GENERATION CONTENT STUDIO · SEOUL',
+                hero_headline: '드라마·영화부터 AI·숏폼까지,<br><span class="text-brand">상호작용하는 이야기</span>를 만듭니다.',
+                hero_sub: 'CREAIVE는 AI 기술과 인간의 창의성을 결합하여 이야기가 \'소비되는 콘텐츠\'를 넘어 \'체험되고 상호작용하는 콘텐츠\'로 확장되는 차세대 콘텐츠 제작 스튜디오입니다.',
+                hero_btn_inquire: '프로젝트 문의', hero_btn_work: '제작 사례 보기',
+                hero_reel_title: '메인컬처 제작 역량과 차세대 포맷의 결합',
+                hero_reel_sub: 'Drama · Film · Short-Form · Generative AI · Interactive FMV · Korea Production Service',
+                hero_reel_btn: '대표작 살펴보기', hero_reel_play: '쇼릴 영상 재생',
+                stat_1_v: '글로벌 숏폼 TOP 1', stat_1_d: 'GoodShort 오리지널 흥행 검증',
+                stat_2_v: 'All-in-One 인하우스', stat_2_d: '기획·제작·후반·유통 전 공정 통합',
+                stat_3_v: '멀티 포맷 IP 확장', stat_3_d: '드라마·영화·AI·숏폼·FMV 게임',
+                stat_4_v: 'KR · EN · CN 협업', stat_4_d: '해외 제작사 한국 촬영 원스톱 지원',
+                work_title: '주요 제작 사례 및 라인업',
+                work_desc: '작품을 선택해 상세 기획 정보, 로그라인 및 예고 영상을 확인하세요. 모든 프로젝트는 책임 프로듀서가 전 과정을 총괄합니다.',
+                filter_all: '전체', filter_shortform: '숏폼 드라마', filter_interactive: '인터랙티브 (FMV)', filter_series: '드라마 · 시리즈', filter_ai: 'AI 콘텐츠',
+                count_suffix: '개 프로젝트 표시',
+                slate_title: '차기 라인업 로드맵 (2026~)', slate_cta: '투자 · 공동제작 문의 ↗',
+                th_year: '연도', th_content: '콘텐츠', th_format: '포맷 / 비고',
+                slate_2026_fmt: '<div>숏폼 (실사, FULL AI)</div><div>FMV (Game)</div>',
+                slate_2027_title: '&lt;메리지 블루&gt;', slate_2027_fmt: '미니시리즈',
+                slate_etc_year: '기타', slate_etc_title: '&lt;쓰레기 위성의 혜나&gt;', slate_etc_fmt: '애니메이션 · 뮤지컬',
+                svc_title: '어떤 콘텐츠가<br>필요하신가요?',
+                svc_desc: 'CREAIVE는 드라마·영화 제작을 중심으로 생성형 AI, 숏폼 마이크로 드라마, 인터랙티브(FMV)까지 프로젝트별 최적화된 올인원 프로듀싱을 제공합니다.',
+                svc_cta: '제작 범위 상담하기', svc_view_cases: '관련 제작 사례 보기 ↗',
+                svc_1_title: 'DRAMA / MOVIE',
+                svc_1_b1: '드라마, 영화 오리지널 기획 및 제작', svc_1_b2: 'OTT 및 글로벌 플랫폼 맞춤 제작 대응',
+                svc_1_b3: '고부가가치 IP 확장 구조 설계', svc_1_b4: '전문 프로듀서 책임 총괄 프로듀싱',
+                svc_2_title: 'AI CONTENT',
+                svc_2_b1: '생성형 AI 기반 오리지널 콘텐츠 제작', svc_2_b2: '실사 결합 및 FULL AI 영상 프로덕션',
+                svc_2_b3: '프리뷰(Pre-vis) 자동화 솔루션 구축', svc_2_b4: 'AI 캐릭터 및 가상 배경 에셋 활용',
+                svc_3_title: 'SHORT FORM',
+                svc_3_b1: '글로벌 숏폼 플랫폼 특화 마이크로 드라마', svc_3_b2: '모바일 세로형(9:16) 연출 및 빠른 호흡 설계',
+                svc_3_b3: '글로벌 TOP 1 흥행 검증 제작 노하우', svc_3_b4: '현지화 및 글로벌 동시 유통 대응',
+                svc_4_title: 'INTERACTIVE',
+                svc_4_b1: '실사 기반 인터랙티브 FMV(Full Motion Video) 제작', svc_4_b2: '선택형 멀티 엔딩 스토리 아키텍처 설계',
+                svc_4_b3: '게임·영상 융합형 체험 콘텐츠 프로듀싱', svc_4_b4: 'PC·모바일·콘솔 멀티 플랫폼 동시 유통',
+                gp_title: '해외 프로젝트의 한국 촬영,<br><span class="text-brand">CREAIVE</span>가 현장을 총괄합니다.',
+                gp_desc: '글로벌 OTT, 해외 제작사, 브랜드의 한국 로케이션 촬영 및 국제 협업 프로덕션을 원스톱으로 지원합니다. 촬영지별 인력·장비 수배부터 행정·통역·현장 운영까지 검증된 프로듀서 조직이 프로젝트의 완성도를 책임집니다.',
+                gp_c1_t: '로케이션 헌팅 · 촬영 허가', gp_c1_d: '서울 도심, 고궁·전통시장, 스튜디오 등 최적 로케이션 섭외 및 공식 촬영 허가 대행',
+                gp_c2_t: '현지 스태프 · 장비 · 캐스팅', gp_c2_d: '드라마·영화 경력의 베테랑 촬영/조명/미술팀, 최신 시네마 장비 및 배우 캐스팅 수배',
+                gp_c3_t: '비자 · 업체 계약 · 제작 행정', gp_c3_d: '해외 제작진 입국 비자, 현지 업체 계약, 숙박·차량 및 투명한 예산·회계 운영 지원',
+                gp_c4_t: '다국어 현장 통역 · 일정 총괄', gp_c4_d: '한국어·영어·중국어 커뮤니케이션 프로듀서 상주로 매끄러운 현장 진행 및 스케줄 관리',
+                gp_cta: '한국 촬영 · 글로벌 협업 문의', gp_lang_note: 'KR · EN · CN 제작 상담 가능',
+                studio_title: '콘텐츠 제작 집단,',
+                studio_sub1_tag: 'IDENTITY',
+                studio_sub1_desc: 'CREAIVE는 드라마와 영화 제작을 기반으로 숏폼과 인터랙티브 콘텐츠까지 아우르는 세컨컬처 전문 콘텐츠 제작 집단입니다. 각 프로젝트는 전문 프로듀서 조직이 책임지고 이끌며, 이야기의 완성도와 확장 가능성을 동시에 설계합니다.',
+                studio_sub2_tag: 'EXPERIENTIAL STORYTELLING',
+                studio_sub2_desc: 'CREAIVE는 이야기가 일방적으로 전달되는 기존 콘텐츠 구조를 넘어, 선택하고 반응하며 참여하는 경험형 스토리텔링을 지향합니다. 드라마의 서사, AI 기술, 인터랙티브 구조를 결합하여 새로운 콘텐츠 언어를 만들어갑니다.',
+                evo_title: '메인컬처에서 넥스트 미디어로',
+                evo_desc: '영화와 드라마의 제작 역량을 기반으로 차세대 포맷으로 확장되는 IP 제작 구조를 설계합니다.',
+                evo_left_sub: 'Main Culture Production Foundation', evo_right_sub: 'IP Expansion & New Content Format',
+                dir_1_t: '고부가가치 IP 중심', dir_1_d: '오리지널 IP 기획을 중심으로 다양한 포맷으로 확장 가능한 서사를 구축합니다.',
+                dir_2_t: '자체 제작 파이프라인', dir_2_d: '기획부터 제작·후반·유통까지 인하우스 파이프라인으로 수익성과 퀄리티를 강화합니다.',
+                dir_3_t: 'IP·플랫폼 중심 구조', dir_3_d: '단순 외주 중심에서 벗어나 IP 보유와 플랫폼 파트너십 기반의 지속 가능한 구조를 만듭니다.',
+                dir_4_t: '글로벌 확장형 설계', dir_4_d: '기획 단계부터 글로벌 OTT·숏폼·게임 시장을 겨냥한 확장형 콘텐츠를 설계합니다.',
+                comp_title: '프로젝트에 최적화된 제작 경쟁력',
+                comp_desc: '고정된 제작 방식에 얽매이지 않고 프로젝트별로 최적화된 제작 구조를 설계하여 다양한 포맷에 빠르게 대응합니다.',
+                comp_1_h: 'All-in-One In-house', comp_1_s: '기획 → 제작 → 후반 → 유통',
+                comp_1_d: '전 제작 공정을 아우르는 자체 인하우스 파이프라인을 보유하여 빠르고 일관된 품질을 구현합니다.',
+                comp_2_h: '프로듀서 중심 제작 구조', comp_2_s: '다수 프로젝트 동시 운영',
+                comp_2_d: '축적된 제작 경험을 지닌 전문 프로듀서 조직이 각 프로젝트를 책임지고 이끌며 다수 라인업을 동시 가동합니다.',
+                comp_3_h: '글로벌 확장형 IP 전략', comp_3_s: 'AI · 숏폼 · 인터랙티브 확장',
+                comp_3_d: '글로벌 파트너십을 기반으로 공동 제작을 활성화하고, 하나의 IP를 다중 포맷으로 확장합니다.',
+                ip_banner_title: '오리지널 콘텐츠 개발 · 공동제작',
+                ip_banner_desc: 'CREAIVE의 오리지널 IP 프로젝트, 글로벌 공동제작 및 플랫폼 협업을 논의하고 싶다면 언제든 연락해주세요.',
+                ip_banner_cta: '공동제작 문의',
+                contact_title: '제작 문의', copy_email: '이메일 주소 복사',
+                contact_intro: '어떤 이야기를 만들고 싶으신가요? 아직 구상 중이어도 괜찮습니다. 드라마·영화, 숏폼, AI, 인터랙티브, 한국 촬영 협업까지 필요한 단계부터 함께 이야기해보세요.',
+                lbl_office: 'SEOUL OFFICE', val_office: '서울특별시 강남구 강남대로132길 28 (논현동), 6층',
+                lbl_lang_support: 'CONSULTATION LANGUAGES', val_lang_support: '한국어 · English · 简体中文 상담 가능',
+                disclaimer_title: '비요청 자료 제출에 대한 면책 고지',
+                disclaimer_body: '당사는 사전 요청되지 않은 시나리오(대본), 콘셉트 등 일체의 창작물이나 아이디어를 검토하거나 수락하지 않음을 양지하시기 바랍니다. 사전 협의 없이 이메일이나 문의 폼을 통해 수신된 모든 자료는 검토 없이 즉시 파기되며, 당사는 이에 대한 비밀유지나 보상의 의무를 지지 않습니다.',
+                form_title: '프로젝트 이야기', form_subtitle: '이름·이메일·문의 내용만 입력하면 바로 전송할 수 있습니다.',
+                f_name: '이름 (회사)', f_email: '이메일', f_type: '제작 유형 (선택)', f_schedule: '희망 일정 (선택)', f_budget: '예산 범위 (선택)', f_message: '문의 내용',
+                ph_name: '성함 또는 회사명', ph_email: 'name@company.com', ph_schedule: '예: 2026년 하반기 / 협의 가능', ph_budget: '예: 협의 후 결정', ph_message: '프로젝트 개요, 협업 형태, 궁금한 점 등을 자유롭게 남겨주세요.',
+                chip_drama: '드라마 · 영화', chip_short: '숏폼 드라마', chip_ai: 'AI 영상 콘텐츠', chip_fmv: '인터랙티브 (FMV)', chip_global: '글로벌 제작 · 한국 촬영', chip_ip: '오리지널 IP · 공동제작', chip_other: '기타 · 상담 후 결정',
+                f_privacy: '보내주신 정보는 문의 답변에만 사용합니다.', f_submit: '문의 보내기',
+                footer_tagline: '드라마 · 영화 · 숏폼 · 생성형 AI · 인터랙티브 · 글로벌 제작 스튜디오',
+                modal_overview: 'OVERVIEW / LOGLINE', modal_inquire: '이 프로젝트 관련 문의하기',
+                meta_format: '포맷', meta_role: '담당 업무',
+                toast_copied: '이메일 주소가 복사되었습니다.',
+                toast_mail_open: '메일 작성 창을 열었습니다. 내용을 확인 후 전송해 주세요.',
+                toast_sent: '문의가 정상적으로 접수되었습니다. 확인 후 회신드리겠습니다.',
+                toast_error: '전송에 실패했습니다. 이메일로 직접 문의해 주세요.'
+            },
+            en: {
+                nav_work: 'Selected Work', nav_services: 'What We Do', nav_global: 'Filming in Korea',
+                nav_studio: 'The Studio', nav_contact: 'Contact ↗', nav_cta: 'Inquire',
+                hero_eyebrow: 'NEXT-GENERATION CONTENT STUDIO · SEOUL',
+                hero_headline: 'From Drama &amp; Film to AI &amp; Short-Form,<br>We Create <span class="text-brand">Stories That Interact</span>.',
+                hero_sub: 'CREAIVE is a next-generation production studio uniting AI technology with human creativity—expanding stories beyond passive viewing into interactive, experiential worlds.',
+                hero_btn_inquire: 'Start a Project', hero_btn_work: 'Explore Work',
+                hero_reel_title: 'Main-Culture Craft Meets Next-Gen Formats',
+                hero_reel_sub: 'Drama · Film · Short-Form · Generative AI · Interactive FMV · Korea Production Service',
+                hero_reel_btn: 'View Featured Works', hero_reel_play: 'Watch Showreel',
+                stat_1_v: 'Global #1 Short-Form', stat_1_d: 'Proven GoodShort Original hitmaker',
+                stat_2_v: 'All-in-One In-House', stat_2_d: 'Integrated planning-to-distribution pipeline',
+                stat_3_v: 'Multi-Format IP', stat_3_d: 'Drama · Film · AI · Short-Form · FMV',
+                stat_4_v: 'KR · EN · CN Support', stat_4_d: 'Turnkey Korea production service',
+                work_title: 'Selected Work &amp; Slate',
+                work_desc: 'Select any project to explore its format, logline, and preview video. Every title is led end-to-end by our dedicated executive producers.',
+                filter_all: 'All', filter_shortform: 'Short-Form', filter_interactive: 'Interactive (FMV)', filter_series: 'Drama · Series', filter_ai: 'AI Content',
+                count_suffix: ' projects displayed',
+                slate_title: 'Upcoming Production Slate (2026~)', slate_cta: 'Co-Production Inquiry ↗',
+                th_year: 'Year', th_content: 'Titles', th_format: 'Format / Note',
+                slate_2026_fmt: '<div>Short-Form (Live-Action, FULL AI)</div><div>FMV (Game)</div>',
+                slate_2027_title: '&lt;Marriage Blue&gt;', slate_2027_fmt: 'Mini-Series',
+                slate_etc_year: 'Other', slate_etc_title: '&lt;Hyena of the Trash Satellite&gt;', slate_etc_fmt: 'Animation · Musical',
+                svc_title: 'What Kind of Story<br>Are You Building?',
+                svc_desc: 'From flagship dramas and films to generative AI, micro-dramas, and interactive FMV, CREAIVE delivers all-in-one producing tailored to global platforms.',
+                svc_cta: 'Discuss Production Scope', svc_view_cases: 'View Related Works ↗',
+                svc_1_title: 'DRAMA / MOVIE',
+                svc_1_b1: 'Original drama & film development and production', svc_1_b2: 'Tailored production for global OTT & broadcast platforms',
+                svc_1_b3: 'High-value multi-format IP architecture', svc_1_b4: 'End-to-end executive producer supervision',
+                svc_2_title: 'AI CONTENT',
+                svc_2_b1: 'Generative AI original video & series production', svc_2_b2: 'Live-action hybrid & FULL AI film workflows',
+                svc_2_b3: 'Automated Pre-vis & concept visualization pipeline', svc_2_b4: 'Consistent AI characters & virtual world assets',
+                svc_3_title: 'SHORT FORM',
+                svc_3_b1: 'Micro-dramas built for global short-form platforms', svc_3_b2: 'Vertical (9:16) direction & high-retention pacing',
+                svc_3_b3: 'Proven Global #1 hit-making production know-how', svc_3_b4: 'Multi-language localization & simultaneous rollout',
+                svc_4_title: 'INTERACTIVE',
+                svc_4_b1: 'Live-action interactive FMV (Full Motion Video)', svc_4_b2: 'Branching multi-ending narrative architecture',
+                svc_4_b3: 'Game-cinema hybrid experiential production', svc_4_b4: 'Simultaneous PC, mobile & console distribution',
+                gp_title: 'Filming in Korea?<br>Partner with <span class="text-brand">CREAIVE</span>.',
+                gp_desc: 'We provide turnkey production services and international co-production in South Korea for global studios, OTT platforms, and brands. From Seoul landmarks to Busan and Jeju, our multilingual producers handle every detail on the ground.',
+                gp_c1_t: 'Locations & Permits', gp_c1_d: 'Scouting iconic Seoul cityscapes, palaces, studios, and managing official filming permits.',
+                gp_c2_t: 'Local Crew, Gear & Casting', gp_c2_d: 'Veteran K-drama/film camera, lighting, and art teams paired with cinema gear and casting.',
+                gp_c3_t: 'Visas, Contracts & Logistics', gp_c3_d: 'Crew visas, local vendor agreements, hospitality, transport, and transparent budget accounting.',
+                gp_c4_t: 'Multilingual On-Set Management', gp_c4_d: 'Dedicated Korean, English & Chinese speaking producers overseeing daily set operations.',
+                gp_cta: 'Inquire Korea Filming', gp_lang_note: 'Consultations in KR · EN · CN',
+                studio_title: 'Creative Production House,',
+                studio_sub1_tag: 'IDENTITY',
+                studio_sub1_desc: 'CREAIVE is a next-culture content studio spanning drama, film, short-form, and interactive media. Dedicated producer teams lead every title, designing both narrative excellence and multi-format scalability.',
+                studio_sub2_tag: 'EXPERIENTIAL STORYTELLING',
+                studio_sub2_desc: 'Moving past one-way storytelling, CREAIVE champions participatory narrative worlds where audiences choose, react, and immerse—merging dramatic craft, AI technology, and interactivity.',
+                evo_title: 'From Main Culture to Next Media',
+                evo_desc: 'Rooted in mainstream film and drama craftsmanship, CREAIVE architects new production pipelines that expand IP seamlessly into next-generation formats.',
+                evo_left_sub: 'Main Culture Production Foundation', evo_right_sub: 'IP Expansion & New Content Format',
+                dir_1_t: 'High-Value Original IP', dir_1_d: 'Building original narratives engineered to expand across multiple global media formats.',
+                dir_2_t: 'In-House Pipeline', dir_2_d: 'Maximizing quality and profitability through an integrated planning-to-post pipeline.',
+                dir_3_t: 'IP & Platform Structure', dir_3_d: 'Transitioning beyond pure outsourcing into IP ownership and strategic platform alliances.',
+                dir_4_t: 'Global-First Design', dir_4_d: 'Architecting scalable stories for global OTT, short-form, and interactive markets from day one.',
+                comp_title: 'Production Agility Built Per Project',
+                comp_desc: 'Rather than forcing a rigid template, we tailor each production structure to respond rapidly across diverse formats.',
+                comp_1_h: 'All-in-One In-house', comp_1_s: 'Planning → Production → Post → Distribution',
+                comp_1_d: 'An end-to-end internal pipeline guaranteeing speed, creative coherence, and premium finishing.',
+                comp_2_h: 'Producer-Led Organization', comp_2_s: 'Parallel Multi-Slate Execution',
+                comp_2_d: 'Seasoned executive producers take full ownership of each project, enabling simultaneous multi-lineup production.',
+                comp_3_h: 'Global IP Expansion', comp_3_s: 'AI · Short-Form · Interactive',
+                comp_3_d: 'Activating international co-productions and extending every core IP into multi-platform experiences.',
+                ip_banner_title: 'Original IP Development &amp; Co-Production',
+                ip_banner_desc: 'Interested in collaborating on CREAIVE’s original slate, global co-productions, or platform partnerships? Let’s talk.',
+                ip_banner_cta: 'Co-Production Inquiry',
+                contact_title: 'Contact Us', copy_email: 'Copy Email Address',
+                contact_intro: 'What story would you like to create? Even if it’s still an early concept, let’s discuss the exact production stages you need—from original IP to filming in Korea.',
+                lbl_office: 'SEOUL OFFICE', val_office: '6F, 28, Gangnam-daero 132-gil, Gangnam-gu, Seoul, Republic of Korea',
+                lbl_lang_support: 'CONSULTATION LANGUAGES', val_lang_support: 'Korean · English · Simplified Chinese',
+                disclaimer_title: 'Unsolicited Material Policy',
+                disclaimer_body: 'Please note that CREAIVE does not accept or review unsolicited scripts, treatments, or creative ideas. Any unsolicited materials submitted without prior agreement will be discarded without review and carry no obligation of confidentiality or compensation.',
+                form_title: 'Tell Us About Your Project', form_subtitle: 'Just fill in your name, email, and message to get started.',
+                f_name: 'Name / Company', f_email: 'Email', f_type: 'Project Type (Optional)', f_schedule: 'Target Schedule (Optional)', f_budget: 'Budget Range (Optional)', f_message: 'Message',
+                ph_name: 'Your name or organization', ph_email: 'name@company.com', ph_schedule: 'e.g., H2 2026 / Flexible', ph_budget: 'e.g., To be discussed', ph_message: 'Share your project outline, collaboration goals, or filming needs in Korea.',
+                chip_drama: 'Drama · Film', chip_short: 'Short-Form Drama', chip_ai: 'AI Video Content', chip_fmv: 'Interactive (FMV)', chip_global: 'Global · Filming in Korea', chip_ip: 'Original IP · Co-Production', chip_other: 'Other / TBD',
+                f_privacy: 'Your information is used strictly to respond to your inquiry.', f_submit: 'Send Inquiry',
+                footer_tagline: 'Drama · Film · Short-Form · Generative AI · Interactive · Global Production Studio',
+                modal_overview: 'OVERVIEW / LOGLINE', modal_inquire: 'Inquire About This Project',
+                meta_format: 'Format', meta_role: 'Scope',
+                toast_copied: 'Email address copied to clipboard.',
+                toast_mail_open: 'Your email client is ready with your inquiry details.',
+                toast_sent: 'Your inquiry has been submitted. We will get back to you shortly.',
+                toast_error: 'Submission failed. Please email us directly.'
+            },
+            cn: {
+                nav_work: '精选作品', nav_services: '业务领域', nav_global: '韩国协拍 · 全球制作',
+                nav_studio: '关于工作室', nav_contact: '制作咨询 ↗', nav_cta: '项目咨询',
+                hero_eyebrow: 'NEXT-GENERATION CONTENT STUDIO · SEOUL',
+                hero_headline: '从影视剧到 AI 与短剧，<br>打造<span class="text-brand">可交互的沉浸故事</span>。',
+                hero_sub: 'CREAIVE 将 AI 技术与人类创造力深度融合，让故事突破“单向观看”，进化为“可体验、可交互”的次世代内容制作工作室。',
+                hero_btn_inquire: '项目咨询', hero_btn_work: '浏览精选作品',
+                hero_reel_title: '主流影视制作功底与次世代形态的融合',
+                hero_reel_sub: '电视剧 · 电影 · 竖屏微短剧 · 生成式 AI · 互动影游 FMV · 韩国本地协拍服务',
+                hero_reel_btn: '查看代表作品', hero_reel_play: '播放宣传片',
+                stat_1_v: '全球微短剧 TOP 1', stat_1_d: 'GoodShort 原创爆款实战验证',
+                stat_2_v: 'All-in-One 内部管线', stat_2_d: '企划·拍摄·后期·发行全流程整合',
+                stat_3_v: '多形态 IP 扩展', stat_3_d: '剧集·电影·AI·微短剧·互动影游',
+                stat_4_v: '韩 · 英 · 中三语协作', stat_4_d: '海外剧组韩国本地一站式协拍',
+                work_title: '精选制作案例与片单',
+                work_desc: '点击任意作品查看企划详情、故事梗概及预告片。每个项目均由资深制片人团队全程把控。',
+                filter_all: '全部', filter_shortform: '微短剧', filter_interactive: '互动影游 (FMV)', filter_series: '剧集 · 电影', filter_ai: 'AI 内容',
+                count_suffix: ' 部作品展示中',
+                slate_title: '后续作品片单路线图 (2026~)', slate_cta: '投资 · 联合制片咨询 ↗',
+                th_year: '年份', th_content: '内容片单', th_format: '形态 / 备注',
+                slate_2026_fmt: '<div>微短剧（实拍 / FULL AI）</div><div>FMV 互动影游</div>',
+                slate_2027_title: '《婚前忧郁 (Marriage Blue)》', slate_2027_fmt: '迷你剧集',
+                slate_etc_year: '其他', slate_etc_title: '《垃圾卫星的慧娜》', slate_etc_fmt: 'AI 动画 · 音乐剧',
+                svc_title: '您需要怎样的<br>内容制作服务？',
+                svc_desc: 'CREAIVE 以影视剧制作为核心，涵盖生成式 AI、全球竖屏短剧与互动影游（FMV），提供一站式全流程制片服务。',
+                svc_cta: '咨询制作范围', svc_view_cases: '查看相关案例 ↗',
+                svc_1_title: 'DRAMA / MOVIE',
+                svc_1_b1: '电视剧与电影原创企划及全案制作', svc_1_b2: '适配全球 OTT 与主流播出平台标准',
+                svc_1_b3: '高附加值原创 IP 多形态扩展架构', svc_1_b4: '资深制片团队全程统筹质量把控',
+                svc_2_title: 'AI CONTENT',
+                svc_2_b1: '生成式 AI 原创影像内容开发制作', svc_2_b2: '实拍结合与 FULL AI 全流程影视制作',
+                svc_2_b3: '动态分镜（Pre-vis）自动化解决方案', svc_2_b4: 'AI 角色资产与虚拟场景构建应用',
+                svc_3_title: 'SHORT FORM',
+                svc_3_b1: '面向全球短剧平台的爆款微短剧制作', svc_3_b2: '竖屏（9:16）专属导演节奏与爽点设计',
+                svc_3_b3: '登顶全球 TOP 1 的成熟爆款制作经验', svc_3_b4: '多语种本土化改编与全球同步发行',
+                svc_4_title: 'INTERACTIVE',
+                svc_4_b1: '真人实拍互动影游（FMV）全流程制作', svc_4_b2: '多分支、多结局互动叙事架构设计',
+                svc_4_b3: '影视与游戏融合的沉浸式体验制片', svc_4_b4: 'PC · 移动端 · 主机多平台同步发行',
+                gp_title: '海外项目来韩拍摄，<br>交由 <span class="text-brand">CREAIVE</span> 全程护航。',
+                gp_desc: '我们为全球制作公司、OTT 平台与品牌提供一站式韩国本地协拍及国际联合制片服务。覆盖首尔、釜山、济州岛等热门取景地，从团队器材、行政审批到多语种现场统筹，由专业制片团队全程把控。',
+                gp_c1_t: '取景勘景 · 拍摄许可', gp_c1_d: '首尔都市、古宫传统市场与专业摄影棚勘景及官方许可代办',
+                gp_c2_t: '本土团队 · 器材 · 选角', gp_c2_d: '韩剧电影级摄影灯光美术团队、顶级电影器材及韩国演员选角',
+                gp_c3_t: '签证 · 合约 · 制片行政', gp_c3_d: '外籍团队入境签证、本土供应商签约、食宿车辆及透明预算管理',
+                gp_c4_t: '多语种现场统筹 · 排期', gp_c4_d: '韩语·英语·中文制片常驻现场，保障跨国沟通与拍摄进度零障碍',
+                gp_cta: '咨询韩国协拍与跨国合作', gp_lang_note: '支持韩语 · 英语 · 简体中文制作咨询',
+                studio_title: '专业内容制作团队，',
+                studio_sub1_tag: '品牌定位',
+                studio_sub1_desc: 'CREAIVE 是以电视剧与电影制作为基石，横跨微短剧与互动内容的次世代专业制作团队。每个项目均由核心制片人领衔，兼顾叙事完成度与商业扩展力。',
+                studio_sub2_tag: '体验式叙事',
+                studio_sub2_desc: 'CREAIVE 突破传统单向传播模式，致力于打造让观众选择、互动并深度参与的体验式叙事。结合戏剧张力、AI 技术与交互结构，创造全新内容语言。',
+                evo_title: '从主流影视迈向次世代媒体',
+                evo_desc: '立足电影与电视剧的主流制作积淀，构建向次世代多元形态持续延展的全新内容生产体系。',
+                evo_left_sub: '主流影视制作根基', evo_right_sub: 'IP 扩展与次世代内容形态',
+                dir_1_t: '高价值原创 IP 核心', dir_1_d: '以原创 IP 企划为中心，打造可延展至多元形态的高价值故事宇宙。',
+                dir_2_t: '自研全流程管线', dir_2_d: '通过企划至后期发行的内部一体化管线，全面提升制作效率与收益。',
+                dir_3_t: 'IP 与平台双轮驱动', dir_3_d: '从传统承制升级为自有 IP 与全球平台深度协同的可持续结构。',
+                dir_4_t: '全球化扩展设计', dir_4_d: '从立项之初即面向全球 OTT、微短剧与互动影游市场进行架构设计。',
+                comp_title: '因项目而定制的制作竞争力',
+                comp_desc: '不受限于僵化流程，为每个项目量身定制最优制作结构，敏捷响应各类新兴内容形态。',
+                comp_1_h: 'All-in-One 内部管线', comp_1_s: '企划 → 拍摄 → 后期 → 发行',
+                comp_1_d: '拥有覆盖全制作周期的内部一体化管线，实现高效且稳定的电影级品质输出。',
+                comp_2_h: '制片人中心制', comp_2_s: '多项目并行高效运作',
+                comp_2_d: '由实战经验丰富的专业制片团队独立负责各项目，实现多条产品线同步推进。',
+                comp_3_h: '全球 IP 扩展战略', comp_3_s: 'AI · 微短剧 · 互动影游',
+                comp_3_d: '依托全球合作伙伴网络激活联合制片，将核心 IP 拓展至多平台沉浸体验。',
+                ip_banner_title: '原创内容开发 · 联合制片',
+                ip_banner_desc: '如希望就 CREAIVE 原创 IP 开发、跨国联合制片或平台合作进行洽谈，欢迎随时联系。',
+                ip_banner_cta: '联合制片咨询',
+                contact_title: '制作咨询', copy_email: '复制邮箱地址',
+                contact_intro: '您想打造怎样的故事？即使目前仍处于构想阶段也没关系，从原创开发到韩国本地协拍，欢迎随时与我们交流。',
+                lbl_office: '首尔办公室', val_office: '韩国首尔特别市江南区江南大路132街28号（论岘洞）6楼',
+                lbl_lang_support: '支持咨询语言', val_lang_support: '支持韩语 · 英语 · 简体中文制作咨询',
+                disclaimer_title: '非邀约资料提交免责声明',
+                disclaimer_body: '请注意，本公司不审阅或接收任何未经事先邀约提交的剧本、大纲或创意构想。未经事先协商通过邮件或表单发送的相关资料将在未审阅情况下立即销毁，本公司不承担任何保密或补偿义务。',
+                form_title: '分享您的项目想法', form_subtitle: '只需填写姓名、邮箱和咨询内容即可快速发送。',
+                f_name: '姓名（公司）', f_email: '电子邮箱', f_type: '制作类型（选填）', f_schedule: '期望档期（选填）', f_budget: '预算范围（选填）', f_message: '咨询内容',
+                ph_name: '您的姓名或公司名称', ph_email: 'name@company.com', ph_schedule: '例：2026年下半年 / 可协商', ph_budget: '例：面议', ph_message: '请自由填写项目简介、合作意向或韩国拍摄需求。',
+                chip_drama: '电视剧 · 电影', chip_short: '微短剧', chip_ai: 'AI 影像内容', chip_fmv: '互动影游 (FMV)', chip_global: '全球制作 · 韩国协拍', chip_ip: '原创 IP · 联合制片', chip_other: '其他 · 沟通后确定',
+                f_privacy: '您提交的信息仅用于回复本次项目咨询。', f_submit: '发送咨询',
+                footer_tagline: '电视剧 · 电影 · 微短剧 · 生成式 AI · 互动影游 · 全球制作工作室',
+                modal_overview: '作品简介 / 故事梗概', modal_inquire: '咨询此项目合作',
+                meta_format: '形态', meta_role: '负责范围',
+                toast_copied: '邮箱地址已复制到剪贴板。',
+                toast_mail_open: '已为您打开邮件客户端，确认内容后即可发送。',
+                toast_sent: '您的咨询已成功提交，我们将尽快与您联系。',
+                toast_error: '提交失败，请直接发送邮件联系我们。'
+            }
+        };
+
+        function buildVideoEmbedHtml(url, posterUrl) {
+            if (!url || !url.trim()) return '';
+            const trimmed = url.trim();
+            const ytMatch = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+            if (ytMatch) {
+                return `<iframe class="w-full h-full min-h-[260px]" src="https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0" title="CREAIVE Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            }
+            return `<video class="w-full h-full min-h-[260px] object-cover bg-black" src="${trimmed}" poster="${posterUrl || ''}" controls autoplay playsinline></video>`;
+        }
+
+        function renderBrandAndMedia() {
+            const headerSlot = document.getElementById('header-logo-slot');
+            const studioSlot = document.getElementById('studio-logo-slot');
+            const footerSlot = document.getElementById('footer-logo-slot');
+            if (headerSlot) headerSlot.innerHTML = createCreaiveLogoMarkup(false);
+            if (studioSlot) studioSlot.innerHTML = createCreaiveLogoMarkup(true);
+            if (footerSlot) footerSlot.innerHTML = createCreaiveLogoMarkup(false);
+
+            const heroMediaSlot = document.getElementById('hero-media-slot');
+            if (heroMediaSlot) {
+                if (SITE_MEDIA_CONFIG.heroBackgroundVideo && SITE_MEDIA_CONFIG.heroBackgroundVideo.trim() !== '') {
+                    heroMediaSlot.innerHTML = `<video src="${SITE_MEDIA_CONFIG.heroBackgroundVideo}" poster="${SITE_MEDIA_CONFIG.heroBannerImage}" autoplay muted loop playsinline class="w-full h-full object-cover opacity-85"></video>`;
+                } else {
+                    heroMediaSlot.innerHTML = `<img src="${SITE_MEDIA_CONFIG.heroBannerImage}" onerror="this.src='https://placehold.co/1600x900/111317/FFFFFF?text=CREAIVE'" alt="CREAIVE Studio Showcase" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-1000">`;
+                }
+            }
+
+            const gpImg = document.getElementById('global-prod-img');
+            if (gpImg) {
+                gpImg.src = SITE_MEDIA_CONFIG.globalProductionImage;
+                gpImg.onerror = function () {
+                    this.src = 'https://placehold.co/900x1100/111317/FFFFFF?text=KOREA+PRODUCTION';
+                };
+            }
+
+            const emailLink = document.getElementById('contact-email-link');
+            const emailText = document.getElementById('contact-email-text');
+            if (emailLink && emailText) {
+                emailLink.href = `mailto:${SITE_MEDIA_CONFIG.contactEmail}`;
+                emailText.textContent = SITE_MEDIA_CONFIG.contactEmail;
+            }
+        }
+
+        function handleHeroBannerAction() {
+            if (SITE_MEDIA_CONFIG.heroShowreelVideo && SITE_MEDIA_CONFIG.heroShowreelVideo.trim() !== '') {
+                openVideoModal(SITE_MEDIA_CONFIG.heroShowreelVideo, SITE_MEDIA_CONFIG.heroBannerImage);
+            } else {
+                const workSec = document.getElementById('work');
+                if (workSec) workSec.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function openVideoModal(videoUrl, posterUrl) {
+            const modal = document.getElementById('video-modal');
+            const container = document.getElementById('video-modal-container');
+            if (!modal || !container) return;
+            container.innerHTML = buildVideoEmbedHtml(videoUrl, posterUrl);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('video-modal');
+            const container = document.getElementById('video-modal-container');
+            if (!modal || !container) return;
+            container.innerHTML = '';
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function renderFilterTabs() {
+            const tabsEl = document.getElementById('filter-tabs');
+            if (!tabsEl) return;
+            const dict = I18N[currentLang];
+            const cats = [
+                { key: 'all', label: dict.filter_all },
+                { key: 'shortform', label: dict.filter_shortform },
+                { key: 'interactive', label: dict.filter_interactive },
+                { key: 'series', label: dict.filter_series },
+                { key: 'ai', label: dict.filter_ai }
+            ];
+            tabsEl.innerHTML = cats.map(c => {
+                const active = currentCategory === c.key;
+                const count = c.key === 'all'
+                    ? PROJECTS_DATA.length
+                    : PROJECTS_DATA.filter(p => p.category === c.key).length;
+                return `
+                    <button
+                        type="button"
+                        onclick="setCategory('${c.key}')"
+                        class="px-4 py-2 rounded-lg text-xs font-semibold transition-colors border ${
+                            active
+                                ? 'bg-white text-ink border-white'
+                                : 'bg-transparent text-neutral-300 border-white/15 hover:border-white/40 hover:text-white'
+                        }"
+                    >
+                        ${c.label} <span class="opacity-60 ml-1">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderProjects() {
+            const gridEl = document.getElementById('projects-grid');
+            const countEl = document.getElementById('project-count-label');
+            if (!gridEl) return;
+
+            const filtered = currentCategory === 'all'
+                ? PROJECTS_DATA
+                : PROJECTS_DATA.filter(p => p.category === currentCategory);
+
+            if (countEl) {
+                countEl.textContent = `${filtered.length}${I18N[currentLang].count_suffix}`;
+            }
+
+            gridEl.innerHTML = filtered.map(p => {
+                const hasVideo = p.videoUrl && p.videoUrl.trim() !== '';
+                return `
+                    <article
+                        onclick="openProjectModal(${p.id})"
+                        class="group cursor-pointer rounded-xl border border-white/10 bg-darkSurface overflow-hidden hover:border-white/30 transition-all duration-300 flex flex-col"
+                    >
+                        <div class="relative aspect-[4/5] overflow-hidden bg-black">
+                            <img
+                                src="${p.poster}"
+                                onerror="this.src='https://placehold.co/600x750/1A1D23/FFFFFF?text=CREAIVE'"
+                                alt="${p.title[currentLang]}"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+                            <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded bg-black/60 backdrop-blur-sm border border-white/15 text-[10px] font-en-kicker font-semibold text-neutral-200">
+                                    ${p.year}
+                                </span>
+                                <span class="w-8 h-8 rounded-lg bg-white/95 group-hover:bg-brand text-ink group-hover:text-white flex items-center justify-center text-xs font-bold transition-colors">
+                                    ${hasVideo ? '▶' : '↗'}
+                                </span>
+                            </div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <span class="inline-block text-[11px] font-medium text-neutral-300 mb-1">${p.status[currentLang]}</span>
+                                <h3 class="font-editorial text-xl font-semibold text-white leading-snug">
+                                    ${p.title[currentLang]}
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                            <p class="text-xs text-neutral-400 line-clamp-2 leading-relaxed">${p.desc[currentLang]}</p>
+                            <p class="text-[11px] text-neutral-500 font-medium pt-2 border-t border-white/10">${p.subtitle[currentLang]}</p>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            renderFilterTabs();
+            renderProjects();
+        }
+
+        function filterAndScroll(cat) {
+            setCategory(cat);
+            const workSec = document.getElementById('work');
+            if (workSec) workSec.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openProjectModal(id) {
+            const p = PROJECTS_DATA.find(item => item.id === id);
+            if (!p) return;
+            activeModalProjectId = id;
+            const dict = I18N[currentLang];
+
+            const mediaBox = document.getElementById('modal-media-box');
+            if (p.videoUrl && p.videoUrl.trim() !== '') {
+                mediaBox.innerHTML = buildVideoEmbedHtml(p.videoUrl, p.poster);
+            } else {
+                mediaBox.innerHTML = `<img src="${p.poster}" onerror="this.src='https://placehold.co/600x800/111317/FFFFFF?text=CREAIVE'" alt="${p.title[currentLang]}" class="w-full h-full min-h-[280px] object-cover">`;
+            }
+
+            document.getElementById('modal-badge').textContent = p.status[currentLang];
+            document.getElementById('modal-year').textContent = p.year;
+            document.getElementById('modal-title').textContent = p.title[currentLang];
+            document.getElementById('modal-subtitle').textContent = p.subtitle[currentLang];
+            document.getElementById('modal-meta').innerHTML = `
+                <div class="flex justify-between gap-4 border-b border-line pb-2">
+                    <span class="text-neutral-500 font-medium">${dict.meta_format}</span>
+                    <span class="text-ink font-semibold text-right">${p.format[currentLang]}</span>
+                </div>
+                <div class="flex justify-between gap-4 pt-1">
+                    <span class="text-neutral-500 font-medium">${dict.meta_role}</span>
+                    <span class="text-ink font-semibold text-right">${p.role[currentLang]}</span>
+                </div>
+            `;
+            document.getElementById('modal-desc').textContent = p.desc[currentLang];
+
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            document.getElementById('modal-media-box').innerHTML = '';
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function inquireFromModal() {
+            const p = PROJECTS_DATA.find(item => item.id === activeModalProjectId);
+            closeProjectModal();
+            if (p) {
+                const msgEl = document.getElementById('inq-message');
+                if (msgEl && !msgEl.value.trim()) {
+                    msgEl.value = `[${p.title[currentLang]}] `;
+                }
+            }
+        }
+
+        function preselectInquiryType(typeKey) {
+            const chip = document.querySelector(`.type-chip[data-type="${typeKey}"]`);
+            if (chip && !chip.classList.contains('selected')) {
+                chip.click();
+            }
+        }
+
+        function setLanguage(lang) {
+            if (!I18N[lang]) return;
+            currentLang = lang;
+            const dict = I18N[lang];
+            document.documentElement.lang = lang === 'cn' ? 'zh-CN' : lang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key] !== undefined) {
+                    el.setAttribute('placeholder', dict[key]);
+                }
+            });
+
+            const heroActionLabel = document.getElementById('hero-action-label');
+            if (heroActionLabel) {
+                heroActionLabel.textContent = (SITE_MEDIA_CONFIG.heroShowreelVideo && SITE_MEDIA_CONFIG.heroShowreelVideo.trim() !== '')
+                    ? dict.hero_reel_play
+                    : dict.hero_reel_btn;
+            }
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-lang') === lang;
+                btn.classList.toggle('bg-ink', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('text-neutral-500', !isActive);
+            });
+
+            renderFilterTabs();
+            renderProjects();
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            if (!toast || !toastText) return;
+            toastText.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        function copyEmail() {
+            const email = SITE_MEDIA_CONFIG.contactEmail;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email)
+                    .then(() => showToast(I18N[currentLang].toast_copied))
+                    .catch(() => fallbackCopy(email));
+            } else {
+                fallbackCopy(email);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(I18N[currentLang].toast_copied);
+            } catch (err) {
+                showToast(text);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        async function handleInquirySubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('inq-name').value.trim();
+            const email = document.getElementById('inq-email').value.trim();
+            const schedule = document.getElementById('inq-schedule').value.trim() || '-';
+            const budget = document.getElementById('inq-budget').value.trim();
+            const message = document.getElementById('inq-message').value.trim();
+
+            const selectedTypes = Array.from(document.querySelectorAll('.type-chip.selected'))
+                .map(chip => chip.textContent.trim());
+            const typeText = selectedTypes.length > 0 ? selectedTypes.join(', ') : '-';
+            const budgetText = budget ? `${selectedCurrency} ${budget}` : '-';
+
+            // 웹 폼 엔드포인트가 설정된 경우 비동기 직접 전송
+            if (SITE_MEDIA_CONFIG.formEndpoint && SITE_MEDIA_CONFIG.formEndpoint.trim() !== '') {
+                const submitBtn = document.getElementById('submit-btn');
+                if (submitBtn) submitBtn.disabled = true;
+                try {
+                    const res = await fetch(SITE_MEDIA_CONFIG.formEndpoint.trim(), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({ name, email, type: typeText, schedule, budget: budgetText, message })
+                    });
+                    if (res.ok) {
+                        document.getElementById('inquiry-form').reset();
+                        document.querySelectorAll('.type-chip.selected').forEach(c => c.click());
+                        showToast(I18N[currentLang].toast_sent);
+                    } else {
+                        showToast(I18N[currentLang].toast_error);
+                    }
+                } catch (e) {
+                    showToast(I18N[currentLang].toast_error);
+                } finally {
+                    if (submitBtn) submitBtn.disabled = false;
+                }
+                return;
+            }
+
+            // 엔드포인트 미설정 시 mailto 폴백
+            const subject = encodeURIComponent(`[CREAIVE 프로젝트 문의] ${name}`);
+            const body = encodeURIComponent(
+                `이름(회사): ${name}\n` +
+                `회신 이메일: ${email}\n` +
+                `제작 유형: ${typeText}\n` +
+                `희망 일정: ${schedule}\n` +
+                `예산 범위: ${budgetText}\n\n` +
+                `[문의 내용]\n${message}`
+            );
+
+            window.location.href = `mailto:${SITE_MEDIA_CONFIG.contactEmail}?subject=${subject}&body=${body}`;
+            showToast(I18N[currentLang].toast_mail_open);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderBrandAndMedia();
+            setLanguage('kr');
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setLanguage(btn.getAttribute('data-lang'));
+                });
+            });
+
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-open');
+            const iconClose = document.getElementById('icon-close');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.toggle('hidden');
+                    iconOpen.classList.toggle('hidden', !isHidden);
+                    iconClose.classList.toggle('hidden', isHidden);
+                });
+                document.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        iconOpen.classList.remove('hidden');
+                        iconClose.classList.add('hidden');
+                    });
+                });
+            }
+
+            document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const item = trigger.closest('.accordion-item');
+                    if (item) item.classList.toggle('open');
+                });
+            });
+
+            document.querySelectorAll('.type-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    chip.classList.toggle('selected');
+                    const isSelected = chip.classList.contains('selected');
+                    chip.classList.toggle('bg-brand', isSelected);
+                    chip.classList.toggle('border-brand', isSelected);
+                    chip.classList.toggle('text-white', isSelected);
+                    chip.classList.toggle('bg-white', !isSelected);
+                    chip.classList.toggle('border-line', !isSelected);
+                    chip.classList.toggle('text-neutral-700', !isSelected);
+                });
+            });
+
+            document.querySelectorAll('.currency-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedCurrency = btn.getAttribute('data-currency');
+                    document.querySelectorAll('.currency-btn').forEach(b => {
+                        const active = b === btn;
+                        b.classList.toggle('bg-ink', active);
+                        b.classList.toggle('text-white', active);
+                        b.classList.toggle('font-semibold', active);
+                        b.classList.toggle('text-neutral-500', !active);
+                    });
+                });
+            });
+
+            const projModal = document.getElementById('project-modal');
+            const vidModal = document.getElementById('video-modal');
+            if (projModal) {
+                projModal.addEventListener('click', e => {
+                    if (e.target === projModal) closeProjectModal();
+                });
+            }
+            if (vidModal) {
+                vidModal.addEventListener('click', e => {
+                    if (e.target === vidModal) closeVideoModal();
+                });
+            }
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') {
+                    closeProjectModal();
+                    closeVideoModal();
+                }
+            });
+
+            const reveals = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+                reveals.forEach(el => observer.observe(el));
+            } else {
+                reveals.forEach(el => el.classList.add('visible'));
+            }
+        });
+    </script>
+</body>
+</html>
