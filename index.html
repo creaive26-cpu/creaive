@@ -1871,6 +1871,8 @@
         }
 
         /**
+         /* ▼▼▼ [여기부터 복사하세요: 이메일 전송 함수 시작] ▼▼▼ */
+        /**
          * 실제 기업 홈페이지처럼 별도의 메일 앱을 띄우지 않고,
          * 웹페이지에서 곧바로 creaive@creaive.co.kr 로 이메일을 발송합니다.
          */
@@ -1893,8 +1895,14 @@
             const typeText = selectedTypes.length > 0 ? selectedTypes.join(', ') : '-';
             const budgetText = budget ? `${selectedCurrency} ${budget}` : '-';
 
-            // 내 컴퓨터 로컬 파일(file://)로 직접 열었을 때 안내
-            if (window.location.protocol === 'file:') {
+            // 내 컴퓨터 로컬 파일(file://)이나 샌드박스 미리보기 창일 때 안내
+            const isLocalOrPreview =
+                window.location.protocol === 'file:' ||
+                window.location.protocol === 'about:' ||
+                window.location.protocol === 'blob:' ||
+                window.location.origin === 'null';
+
+            if (isLocalOrPreview) {
                 showFormStatus('warning', '', dict.status_local_desc);
                 return;
             }
@@ -1909,36 +1917,72 @@
             if (submitText) submitText.textContent = dict.f_sending;
             if (submitArrow) submitArrow.textContent = '…';
 
-            // 별도 엔드포인트 미지정 시 FormSubmit AJAX API로 creaive@creaive.co.kr 직접 발송
+            const recipientEmail = (SITE_MEDIA_CONFIG.contactEmail || 'creaive@creaive.co.kr').trim();
+
+            // [수정 1] encodeURIComponent 제거: '@'가 '%40'으로 바뀌면 FormSubmit 서버가 거부하므로 이메일 원문 그대로 사용
             const endpoint = (SITE_MEDIA_CONFIG.customFormEndpoint && SITE_MEDIA_CONFIG.customFormEndpoint.trim() !== '')
                 ? SITE_MEDIA_CONFIG.customFormEndpoint.trim()
-                : `https://formsubmit.co/ajax/${encodeURIComponent(SITE_MEDIA_CONFIG.contactEmail)}`;
+                : `https://formsubmit.co/ajax/${recipientEmail}`;
 
-            const payload = {
-                _subject: `[CREAIVE 홈페이지 문의] ${name}`,
-                _replyto: email,
-                _template: 'table',
-                _captcha: 'false',
-                '이름 / 회사 (Name)': name,
-                '회신 이메일 (Email)': email,
-                '제작 유형 (Type)': typeText,
-                '희망 일정 (Schedule)': schedule,
-                '예산 범위 (Budget)': budgetText,
-                '문의 내용 (Message)': message
-            };
+            // [수정 2] JSON 대신 FormData 사용: 브라우저 CORS 사전요청(Preflight) 차단을 방지하고 안정적으로 전송
+            const formData = new FormData();
+            formData.append('_subject', `[CREAIVE 홈페이지 문의] ${name}`);
+            formData.append('_replyto', email);
+            formData.append('_template', 'table');
+            formData.append('_captcha', 'false');
+            formData.append('_url', window.location.href);
+            formData.append('name', name);
+            formData.append('email', email);
+            formData.append('type', typeText);
+            formData.append('schedule', schedule);
+            formData.append('budget', budgetText);
+            formData.append('message', message);
+
+            // 최초 1회 인증 안내 및 웹서버 안내 다국어 메시지
+            const extraMsg = {
+                kr: {
+                    actTitle: '최초 1회 이메일 인증이 필요합니다.',
+                    actDesc: `${recipientEmail} 메일함(스팸함 포함)으로 FormSubmit 인증 메일이 발송되었습니다. 메일 안의 "Activate Form" 버튼을 한 번만 클릭하시면 이후 모든 문의가 정상 수신됩니다.`,
+                    srvDesc: '깃허브 페이지(https://...) 등 실제 웹 주소에 올린 뒤 테스트해 주세요.'
+                },
+                en: {
+                    actTitle: 'One-Time Email Activation Required',
+                    actDesc: `An activation email from FormSubmit has been sent to ${recipientEmail} (please check spam too). Click "Activate Form" once to enable all future inquiries.`,
+                    srvDesc: 'Please test this form on your live web URL (https://...) such as GitHub Pages.'
+                },
+                cn: {
+                    actTitle: '需要完成首次邮箱激活',
+                    actDesc: `FormSubmit 已向 ${recipientEmail} 发送激活邮件（请同时检查垃圾箱）。点击邮件中的 "Activate Form" 按钮一次后，后续所有咨询即可正常接收。`,
+                    srvDesc: '请将网页部署到 GitHub Pages（https://...）等正式网址后再测试提交。'
+                }
+            }[currentLang] || {};
 
             try {
                 const res = await fetch(endpoint, {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json',
                         'Accept': 'application/json'
                     },
-                    body: JSON.stringify(payload)
+                    body: formData
                 });
 
                 const result = await res.json().catch(() => ({}));
-                const isSuccess = res.ok && (result.success === true || result.success === 'true' || result.ok === true || Object.keys(result).length === 0);
+                const serverMsg = String(result.message || '');
+                const lowerMsg = serverMsg.toLowerCase();
+
+                // [수정 3] FormSubmit 최초 1회 인증 대기 응답을 에러가 아닌 안내 메시지로 정확히 표시
+                if (lowerMsg.includes('activat')) {
+                    showFormStatus('warning', extraMsg.actTitle, extraMsg.actDesc);
+                    showToast(extraMsg.actTitle);
+                    return;
+                }
+
+                if (lowerMsg.includes('web server') || lowerMsg.includes('html file')) {
+                    showFormStatus('warning', '', extraMsg.srvDesc);
+                    return;
+                }
+
+                const isSuccess = res.ok && (result.success === true || result.success === 'true' || result.ok === true);
 
                 if (isSuccess) {
                     document.getElementById('inquiry-form').reset();
@@ -1946,7 +1990,8 @@
                     showFormStatus('success', dict.status_sent_title, dict.status_sent_desc);
                     showToast(dict.status_sent_title);
                 } else {
-                    showFormStatus('error', '', dict.status_error_desc);
+                    const detail = serverMsg ? ` (${serverMsg})` : '';
+                    showFormStatus('error', '', `${dict.status_error_desc}${detail}`);
                 }
             } catch (err) {
                 showFormStatus('error', '', dict.status_error_desc);
@@ -1956,6 +2001,7 @@
                 if (submitArrow) submitArrow.textContent = '↗';
             }
         }
+        /* ▲▲▲ [여기까지 복사하세요: 이메일 전송 함수 끝] ▲▲▲ */
 
         document.addEventListener('DOMContentLoaded', () => {
             renderBrandAndMedia();
