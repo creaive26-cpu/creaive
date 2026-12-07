@@ -216,7 +216,7 @@
                 </div>
             </div>
 
-            <!-- 메인 시네마 쇼케이스 배너 (컬러 왜곡 없는 뉴트럴 다크 스크림 적용) -->
+            <!-- 메인 시네마 쇼케이스 배너 -->
             <div class="relative rounded-2xl overflow-hidden bg-darkCanvas aspect-[16/10] sm:aspect-[16/9] lg:aspect-[21/9] group reveal visible" style="transition-delay: 0.14s;">
                 <div id="hero-media-slot" class="absolute inset-0 w-full h-full"></div>
 
@@ -838,12 +838,18 @@
                     <div class="rounded-2xl border border-line bg-white p-6 sm:p-8 md:p-10">
                         <div class="mb-8">
                             <h3 class="font-editorial text-2xl font-semibold text-ink" data-i18n="form_title">프로젝트 이야기</h3>
-                            <p class="text-sm text-neutral-500 mt-1.5" data-i18n="form_subtitle">이름·이메일·문의 내용을 남겨주시면 CREAIVE 담당자에게 바로 이메일로 전달됩니다.</p>
+                            <p class="text-sm text-neutral-500 mt-1.5" data-i18n="form_subtitle">이름·이메일·문의 내용만 입력하면 바로 전송할 수 있습니다.</p>
                         </div>
 
-                        <form id="inquiry-form" class="space-y-6" onsubmit="handleInquirySubmit(event)">
+                        <form id="inquiry-form" method="POST" class="space-y-6" onsubmit="handleInquirySubmit(event)">
                             <!-- 스팸 봇 방지용 숨김 필드 (일반 방문자에게는 보이지 않음) -->
                             <input type="text" id="inq-honey" name="_honey" class="hidden" tabindex="-1" autocomplete="off">
+                            <!-- 표준 전송용 숨김 필드 (JS가 전송 직전 자동으로 값을 채워 넣습니다) -->
+                            <input type="hidden" id="inq-hidden-subject" name="_subject" value="">
+                            <input type="hidden" id="inq-hidden-template" name="_template" value="table">
+                            <input type="hidden" id="inq-hidden-next" name="_next" value="">
+                            <input type="hidden" id="inq-hidden-type" name="project_type" value="">
+                            <input type="hidden" id="inq-hidden-currency" name="currency" value="KRW ₩">
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
@@ -1074,27 +1080,29 @@
             globalProductionImageFile: '',
 
             // [6] 문의 메일을 실제로 수신할 회사 이메일 주소
-            //     ※ 홈페이지(깃허브 페이지 등 https 주소)에서 첫 테스트 문의를 1회 보내면
-            //        creaive@creaive.co.kr 메일함으로 "Activate Form(활성화)" 메일이 도착합니다.
-            //        그 버튼만 딱 1번 클릭하시면, 이후 모든 고객 문의가 이 메일함으로 바로 들어옵니다!
             contactEmail: 'creaive@creaive.co.kr',
 
-            // [7] (선택사항) Formspree 등 별도 폼 서비스를 직접 쓰실 때만 주소 입력 (보통 비워두세요)
+            // [7] ★ 강력 추천 ★ Web3Forms 무료 Access Key (회원가입 없음 · 10초 발급 · 월 250건 평생 무료)
+            //     - 발급 방법: https://web3forms.com 접속 → creaive@creaive.co.kr 입력 → 메일로 온 Access Key 복사
+            //     - 아래 '' 안에 키를 넣으면 페이지 이동 없이 1초 만에 100% 확실하게 메일이 도착합니다!
+            //     - 비워두면('') CORS 오류가 없는 표준 HTML POST 방식(FormSubmit)으로 자동 전송됩니다.
+            web3formsAccessKey: '',
+
+            // [8] (선택사항) Formspree 등 별도 폼 서비스를 직접 쓰실 때만 주소 입력 (보통 비워두세요)
             customFormEndpoint: '',
         };
 
-        // [8] 주요 제작 사례 (작품별 깃허브 포스터 파일명 & 동영상 파일명/유튜브 링크 입력)
-        //     - posterFile: 깃허브에 올린 포스터 파일명만 붙여넣으세요 (예: 'fly_again.jpg')
-        //     - videoFile : 깃허브에 올린 예고편 MP4 파일명 (예: 'fly_again.mp4') 또는 유튜브 주소
-        //     - category  : 'shortform' | 'interactive' | 'series' | 'ai'
+        // [9] 주요 제작 사례 (작품 포스터/영상 파일명과 설명을 직접 수정하세요)
+        //     - posterFile: 깃허브에 올린 이미지 파일명 (예: 'fly_again.jpg') — 비워두면 기본 샘플 표시
+        //     - videoFile:  깃허브에 올린 동영상 파일명 (예: 'fly_again_teaser.mp4') 또는 유튜브 링크
         const PROJECTS_DATA = [
             {
                 id: 1,
                 category: 'shortform',
                 year: 'ON AIR',
-                posterFile: 'fly again.jpg',                                // 👈 예: 'fly again.jpg'
-                videoFile: '',                                 // 👈 예: 'fly_again.mp4' 또는 'https://youtu.be/...'
-                fallbackPoster: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=85',
+                posterFile: 'fly again.jpg',
+                videoFile: 'https://youtu.be/RzlQLDQfgtc?si=CqJW8XBXKmM_gnOO',
+                defaultPoster: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=85',
                 status: { kr: 'On Air · 글로벌 TOP 1', en: 'On Air · Global TOP 1', cn: '热播中 · 全球 TOP 1' },
                 title: { kr: '플라이 어게인', en: 'Fly Again (He Took a Mistress)', cn: 'Fly Again（再次飞翔）' },
                 subtitle: { kr: 'GoodShort 오리지널 시리즈', en: 'GoodShort Original Series', cn: 'GoodShort 原创短剧系列' },
@@ -1109,17 +1117,17 @@
             {
                 id: 2,
                 category: 'shortform',
-                year: 'IN PRODUCTION',
-                posterFile: '망나니 아빠 길들이기 포스터.jpg',                                // 👈 예: '망나니 아빠 길들이기 포스터.jpg'
-                videoFile: '',                                 // 👈 예: 'kingmaker_trailer.mp4' 또는 유튜브 링크
-                fallbackPoster: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=800&q=85',
-                status: { kr: 'In Production', en: 'In Production', cn: '制作中' },
+                year: 'ON AIR',
+                posterFile: '망나니 아빠 길들이기 포스터.jpg',
+                videoFile: 'https://youtu.be/1HwCHdxwJnE?si=JqtMRspZzXkYHTua',
+                defaultPoster: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=800&q=85',
+                status: { kr: 'On Air', en: 'On Air', cn: '正在播出' },
                 title: { kr: '망나니 아빠 길들이기', en: 'Reborn as a Kingmaker of My Useless Chaebol Dad', cn: '驯服纨绔财阀老爸' },
                 subtitle: { kr: 'GoodShort 오리지널 시리즈', en: 'GoodShort Original Series', cn: 'GoodShort 原创短剧系列' },
                 format: { kr: '글로벌 숏폼 드라마 · 가족/판타지', en: 'Global Short-Form Drama · Fantasy/Comedy', cn: '全球竖屏微短剧 · 奇幻喜剧' },
                 role: { kr: '기획 · 프로듀싱 · 제작', en: 'Planning · Producing · Production', cn: '企划 · 制片 · 制作' },
                 desc: {
-                    kr: '철없는 재벌 아빠를 개조하기 위해 나선 천재 딸의 유쾌하고 따뜻한 성장기를 그린 글로벌 숏폼 드라마입니다. K-드라마 특유의 감성과 글로벌 트렌드를 결합해 제작 중입니다.',
+                    kr: '철없는 재벌 아빠를 개조하기 위해 나선 천재 딸의 유쾌하고 따뜻한 성장기를 그린 글로벌 숏폼 드라마입니다. K-드라마 특유의 감성과 글로벌 트렌드를 결합해 제작 하였습니다.',
                     en: 'A heartwarming and witty global short-form drama following a clever young daughter on a mission to reform her reckless chaebol father, blending K-drama charm with mobile-first storytelling.',
                     cn: '讲述鬼马天才女儿改造顽劣财阀老爸的爆笑温情故事，融合韩剧质感与全球短剧节奏，正在火热制作中。'
                 }
@@ -1127,14 +1135,14 @@
             {
                 id: 3,
                 category: 'shortform',
-                year: '2026 UPCOMING',
-                posterFile: '내아내밤_포스터(9-16)_한글.jpg',                                // 👈 예: '내아내밤_포스터(9-16)_한글.jpg'
-                videoFile: '',                                 // 👈 예: 'queen_of_the_night.mp4' 또는 유튜브 링크
-                fallbackPoster: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=85',
-                status: { kr: 'In Development · 2026', en: 'In Development · 2026', cn: '开发筹备中 · 2026' },
-                title: { kr: '내 아내의 밤을 부탁해', en: 'Queen of the Night', cn: '拜托了，我妻子的夜晚' },
-                subtitle: { kr: '작가 문지영 (넷플릭스 퀸메이커)', en: 'Writer Moon Ji-young (Queenmaker)', cn: '编剧 文智英（Netflix《造后者》）' },
-                format: { kr: '1~2분 × 50부작 · 성인 치정 복수극', en: '1-2 min × 50 eps · Revenge Thriller', cn: '1~2分钟 × 50集 · 成人复仇爽剧' },
+                year: '2027 UPCOMING',
+                posterFile: '내아내밤_포스터(9-16)_한글.jpg',
+                videoFile: '',
+                defaultPoster: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=85',
+                status: { kr: 'In Production · 2026', en: 'In Production · 2026', cn: '制作中 · 2026' },
+                title: { kr: '내 아내의 밤을 부탁해', en: 'The Queen of the Night', cn: '拜托了，我妻子的夜晚' },
+                subtitle: { kr: '작가 문지영 (넷플릭스 퀸메이커) , 이가희 ', en: 'Writer Moon Ji-young (Queenmaker)', cn: '编剧 文智英（Netflix《造后者》）' },
+                format: { kr: '1~2분 × 52부작 · 성인 치정 복수극', en: '1-2 min × 52 eps · Revenge Thriller', cn: '1~2分钟 × 52集 · 成人复仇爽剧' },
                 role: { kr: '오리지널 IP 기획 · 제작', en: 'Original IP Development · Production', cn: '原创 IP 开发 · 制作' },
                 desc: {
                     kr: '시가총액 7조 IT 그룹 CEO 도진은 질린 아내를 돈 한 푼 안 주고 치워버리기 위해 일란성 쌍둥이 동생을 고용해 아내를 유혹하게 한다. 같은 얼굴의 다른 남자 앞에서 완전히 다른 여자로 깨어나는 아내를 보며 도진은 뒤늦게 미쳐가고, 그가 깔아놓은 게임판은 끝내 자신을 무너뜨리는 덫이 된다.',
@@ -1144,29 +1152,29 @@
             },
             {
                 id: 4,
-                category: 'interactive',
-                year: '2026 UPCOMING',
-                posterFile: '플레이미 포스터.jpg',                                // 👈 예: '플레이미 포스터.jpg'
-                videoFile: '',                                 // 👈 예: 'playme_teaser.mp4' 또는 유튜브 링크
-                fallbackPoster: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=85',
-                status: { kr: 'Upcoming Project · FMV', en: 'Upcoming Project · Interactive', cn: '即将推出 · 互动影游' },
+                category: 'Mid-form',
+                year: 'ON AIR',
+                posterFile: '플레이미 포스터.jpg',
+                videoFile: 'https://youtu.be/Cah2QUEmbyQ?si=BszCsPHKrMvJrcuX',
+                defaultPoster: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=85',
+                status: { kr: 'On Air', en: 'On Air', cn: '正在播出' },
                 title: { kr: 'PLAY ME', en: 'PLAY ME', cn: 'PLAY ME' },
-                subtitle: { kr: '실사 기반 인터랙티브 프로젝트', en: 'Live-Action Interactive Project', cn: '真人互动影视项目' },
-                format: { kr: '선택형 인터랙티브 FMV · 넥스트 미디어', en: 'Interactive Choice FMV · Next Media', cn: '多分支互动影游 FMV · 次世代媒体' },
-                role: { kr: '오리지널 IP 기획 · 인터랙티브 구조 설계', en: 'Original IP · Interactive Narrative Design', cn: '原创 IP · 互动叙事架构设计' },
+                subtitle: { kr: 'BL 미드폼 드라마', en: 'BL mid-form drama', cn: 'BL中篇剧' },
+                format: { kr: '11~15분 × 8부작 · BL, 청춘', en: '11 ~ 15 minutes per episode, 8 episodes · BL, youth', cn: '每集 11 ~ 15 分钟，共 8 集 · 男男爱情, 青春' },
+                role: { kr: '투자 · 공동제작', en: 'Investment · Co-production', cn: '投资 · 联合制作' },
                 desc: {
-                    kr: '시청자의 선택이 매 순간 인물의 관계와 결말을 바꾸는 경험형 스토리텔링 프로젝트입니다. 시네마틱 실사 영상과 게임적 상호작용을 결합해 차세대 콘텐츠 언어를 제시합니다.',
-                    en: 'An experiential storytelling project where every audience choice reshapes relationships and endings—fusing cinematic live-action cinematography with interactive game mechanics.',
-                    cn: '观众的每一次选择都将改写人物关系与结局的沉浸式体验项目，融合电影级实拍画面与游戏互动机制。'
+                    kr: '과거의 상처로 헤어졌던 두 남자가 예상치 못한 재회를 계기로 다시 사랑과 꿈을 마주하는 이야기',
+                    en: 'Two men, separated by past wounds, face love and their dreams again after an unexpected reunion',
+                    cn: '两个男人因过去的伤痛而分离，在一次意外重逢后，重新面对爱情与梦想。'
                 }
             },
             {
                 id: 5,
-                category: 'series',
+                category: 'Drama Series',
                 year: '2027 LINEUP',
-                posterFile: '',                                // 👈 예: 'marriage_blue.jpg'
-                videoFile: '',                                 // 👈 예: 'marriage_blue.mp4' 또는 유튜브 링크
-                fallbackPoster: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=85',
+                posterFile: '',
+                videoFile: '',
+                defaultPoster: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=85',
                 status: { kr: '2027 미니시리즈 라인업', en: '2027 Mini-Series Slate', cn: '2027 迷你剧片单' },
                 title: { kr: '메리지 블루', en: 'Marriage Blue', cn: '婚前忧郁 (Marriage Blue)' },
                 subtitle: { kr: '오리지널 미니시리즈', en: 'Original Drama Mini-Series', cn: '原创迷你电视剧' },
@@ -1180,11 +1188,11 @@
             },
             {
                 id: 6,
-                category: 'ai',
+                category: 'AI',
                 year: 'AI · MULTI-IP',
-                posterFile: '',                                // 👈 예: 'hyena_poster.jpg'
-                videoFile: '',                                 // 👈 예: 'hyena_ai_preview.mp4' 또는 유튜브 링크
-                fallbackPoster: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=85',
+                posterFile: '',
+                videoFile: '',
+                defaultPoster: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=85',
                 status: { kr: 'AI 애니메이션 · 뮤지컬 IP', en: 'AI Animation · Musical IP', cn: 'AI 动画 · 音乐剧 IP' },
                 title: { kr: '쓰레기 위성의 혜나', en: 'Hyena of the Trash Satellite', cn: '垃圾卫星的慧娜' },
                 subtitle: { kr: '생성형 AI 기반 크로스미디어 IP', en: 'Generative AI Cross-Media IP', cn: '生成式 AI 跨媒介原创 IP' },
@@ -1199,13 +1207,12 @@
         ];
 
         /* ============================================================================
-           ⛔ [시스템 동작 코드 — 아래 영역은 수정하지 마세요]
+           ⛔ [시스템 동작 코드 — 아래부터는 수정하지 마세요]
            ============================================================================ */
 
-        // 기본 샘플 이미지 (깃허브 파일명이 비어있을 때 자동 사용)
-        const DEFAULT_FALLBACKS = {
-            heroBanner: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1800&q=85',
-            globalProd: 'https://images.unsplash.com/photo-1517154421773-0529f29ea451?auto=format&fit=crop&w=1200&q=85',
+        const DEFAULT_MEDIA = {
+            heroBannerImage: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1800&q=85',
+            globalProductionImage: 'https://images.unsplash.com/photo-1517154421773-0529f29ea451?auto=format&fit=crop&w=1200&q=85'
         };
 
         let currentLang = 'kr';
@@ -1214,46 +1221,42 @@
         let activeModalProjectId = null;
 
         /**
-         * 깃허브에 올린 파일명(한글·공백 포함) 또는 외부 URL을 안전하게 경로로 변환합니다.
-         * - 예: 'fly again.jpg' -> './fly%20again.jpg'
-         * - 예: './images/포스터.jpg' -> './images/%ED%8F%AC%EC%8A%A4%ED%84%B0.jpg'
-         * - 예: 'https://...' -> 그대로 반환
+         * 깃허브 파일명, 상대 경로, 외부 URL을 자동으로 올바른 주소로 변환합니다.
+         * 한글 파일명이나 띄어쓰기가 있어도 안전하게 인코딩합니다.
          */
-        function resolveAssetPath(fileOrUrl, fallbackUrl = '') {
-            if (!fileOrUrl || !fileOrUrl.trim()) {
+        function resolveMediaPath(fileOrUrl, fallbackUrl = '') {
+            if (!fileOrUrl || typeof fileOrUrl !== 'string' || !fileOrUrl.trim()) {
                 return fallbackUrl;
             }
             const raw = fileOrUrl.trim();
-            // 외부 웹 주소(http/https)는 그대로 사용
-            if (/^https?:\/\//i.test(raw)) {
+            if (/^https?:\/\//i.test(raw) || raw.startsWith('data:')) {
                 return raw;
             }
-            // 이미 ./ 또는 / 로 시작하면 그대로 두고, 파일명만 입력했다면 assetFolder를 앞에 붙임
-            let fullPath = raw;
-            if (!raw.startsWith('./') && !raw.startsWith('../') && !raw.startsWith('/')) {
-                const folder = (SITE_MEDIA_CONFIG.assetFolder || './').trim();
-                const normalizedFolder = folder.endsWith('/') ? folder : `${folder}/`;
-                fullPath = `${normalizedFolder}${raw}`;
-            }
-            // 한글 파일명과 공백이 깃허브 페이지에서 깨지지 않도록 안전하게 인코딩
-            try {
-                return encodeURI(decodeURI(fullPath));
-            } catch (e) {
-                return encodeURI(fullPath);
-            }
+            const baseFolder = (SITE_MEDIA_CONFIG.assetFolder || './').trim();
+            const normalizedBase = baseFolder.endsWith('/') ? baseFolder : `${baseFolder}/`;
+            const combined = (raw.startsWith('./') || raw.startsWith('../') || raw.startsWith('/'))
+                ? raw
+                : `${normalizedBase}${raw}`;
+
+            return combined
+                .split('/')
+                .map((segment, index) => {
+                    if (segment === '' || segment === '.' || segment === '..') return segment;
+                    try {
+                        return encodeURIComponent(decodeURIComponent(segment));
+                    } catch (e) {
+                        return encodeURIComponent(segment);
+                    }
+                })
+                .join('/');
         }
 
         function createCreaiveLogoMarkup(isLarge) {
-            const logoSrc = resolveAssetPath(SITE_MEDIA_CONFIG.logoFile, '');
+            const logoUrl = resolveMediaPath(SITE_MEDIA_CONFIG.logoFile, '');
             const hClass = isLarge ? 'h-10 sm:h-11' : 'h-8 md:h-9';
-            if (logoSrc) {
-                return `<img src="${logoSrc}" alt="CREAIVE" class="${hClass} w-auto object-contain" onerror="this.outerHTML=createDefaultSvgLogo(${isLarge})">`;
+            if (logoUrl) {
+                return `<img src="${logoUrl}" alt="CREAIVE" class="${hClass} w-auto object-contain">`;
             }
-            return createDefaultSvgLogo(isLarge);
-        }
-
-        function createDefaultSvgLogo(isLarge) {
-            const hClass = isLarge ? 'h-10 sm:h-11' : 'h-8 md:h-9';
             return `
                 <svg viewBox="0 0 340 74" class="${hClass} w-auto select-none" role="img" aria-label="CREAIVE — WE CREATE STORIES THAT INTERACT" xmlns="http://www.w3.org/2000/svg">
                     <g fill="#0F4B73">
@@ -1342,7 +1345,7 @@
                 lbl_lang_support: 'CONSULTATION LANGUAGES', val_lang_support: '한국어 · English · 简体中文 상담 가능',
                 disclaimer_title: '비요청 자료 제출에 대한 면책 고지',
                 disclaimer_body: '당사는 사전 요청되지 않은 시나리오(대본), 콘셉트 등 일체의 창작물이나 아이디어를 검토하거나 수락하지 않음을 양지하시기 바랍니다. 사전 협의 없이 이메일이나 문의 폼을 통해 수신된 모든 자료는 검토 없이 즉시 파기되며, 당사는 이에 대한 비밀유지나 보상의 의무를 지지 않습니다.',
-                form_title: '프로젝트 이야기', form_subtitle: '이름·이메일·문의 내용을 남겨주시면 CREAIVE 담당자에게 바로 이메일로 전달됩니다.',
+                form_title: '프로젝트 이야기', form_subtitle: '이름·이메일·문의 내용만 입력하면 바로 전송할 수 있습니다.',
                 f_name: '이름 (회사)', f_email: '이메일', f_type: '제작 유형 (선택)', f_schedule: '희망 일정 (선택)', f_budget: '예산 범위 (선택)', f_message: '문의 내용',
                 ph_name: '성함 또는 회사명', ph_email: 'name@company.com', ph_schedule: '예: 2026년 하반기 / 협의 가능', ph_budget: '예: 협의 후 결정', ph_message: '프로젝트 개요, 협업 형태, 궁금한 점 등을 자유롭게 남겨주세요.',
                 chip_drama: '드라마 · 영화', chip_short: '숏폼 드라마', chip_ai: 'AI 영상 콘텐츠', chip_fmv: '인터랙티브 (FMV)', chip_global: '글로벌 제작 · 한국 촬영', chip_ip: '오리지널 IP · 공동제작', chip_other: '기타 · 상담 후 결정',
@@ -1352,9 +1355,9 @@
                 meta_format: '포맷', meta_role: '담당 업무',
                 toast_copied: '이메일 주소가 복사되었습니다.',
                 status_sent_title: '문의가 정상적으로 접수되었습니다.',
-                status_sent_desc: '작성하신 내용이 creaive@creaive.co.kr로 전달되었습니다. 담당자 확인 후 입력하신 이메일로 회신드리겠습니다.',
-                status_local_desc: '현재 내 컴퓨터 파일(file://)로 열려 있어 웹 이메일 전송이 제한됩니다. 깃허브 페이지(https://)에 올리시면 즉시 정상 발송됩니다.',
-                status_error_desc: '일시적인 네트워크 오류로 전송에 실패했습니다. 잠시 후 다시 시도하거나 creaive@creaive.co.kr로 직접 문의해 주세요.'
+                status_sent_desc: '남겨주신 내용은 creaive@creaive.co.kr로 전달되었습니다. 담당 프로듀서가 확인 후 빠르게 회신드리겠습니다.',
+                status_error_desc: '일시적인 네트워크 오류로 전송에 실패했습니다. 잠시 후 다시 시도하거나 creaive@creaive.co.kr로 직접 문의해 주세요.',
+                status_local_desc: '현재 미리보기(로컬 파일) 환경입니다. 깃허브 페이지(https://...)에 배포한 뒤 실제 웹사이트에서 테스트하면 creaive@creaive.co.kr로 정상 발송됩니다.'
             },
             en: {
                 nav_work: 'Selected Work', nav_services: 'What We Do', nav_global: 'Filming in Korea',
@@ -1430,7 +1433,7 @@
                 lbl_lang_support: 'CONSULTATION LANGUAGES', val_lang_support: 'Korean · English · Simplified Chinese',
                 disclaimer_title: 'Unsolicited Material Policy',
                 disclaimer_body: 'Please note that CREAIVE does not accept or review unsolicited scripts, treatments, or creative ideas. Any unsolicited materials submitted without prior agreement will be discarded without review and carry no obligation of confidentiality or compensation.',
-                form_title: 'Tell Us About Your Project', form_subtitle: 'Fill in your details below and your message will be delivered straight to CREAIVE.',
+                form_title: 'Tell Us About Your Project', form_subtitle: 'Just fill in your name, email, and message to get started.',
                 f_name: 'Name / Company', f_email: 'Email', f_type: 'Project Type (Optional)', f_schedule: 'Target Schedule (Optional)', f_budget: 'Budget Range (Optional)', f_message: 'Message',
                 ph_name: 'Your name or organization', ph_email: 'name@company.com', ph_schedule: 'e.g., H2 2026 / Flexible', ph_budget: 'e.g., To be discussed', ph_message: 'Share your project outline, collaboration goals, or filming needs in Korea.',
                 chip_drama: 'Drama · Film', chip_short: 'Short-Form Drama', chip_ai: 'AI Video Content', chip_fmv: 'Interactive (FMV)', chip_global: 'Global · Filming in Korea', chip_ip: 'Original IP · Co-Production', chip_other: 'Other / TBD',
@@ -1440,9 +1443,9 @@
                 meta_format: 'Format', meta_role: 'Scope',
                 toast_copied: 'Email address copied to clipboard.',
                 status_sent_title: 'Your inquiry has been submitted.',
-                status_sent_desc: 'Your message has been delivered to creaive@creaive.co.kr. Our team will review and reply shortly.',
-                status_local_desc: 'Direct email delivery requires a live web address (https://). Once published on GitHub Pages, form submissions will be delivered automatically.',
-                status_error_desc: 'Submission failed due to a network error. Please try again or email creaive@creaive.co.kr directly.'
+                status_sent_desc: 'Your message has been delivered to creaive@creaive.co.kr. Our producer team will reply shortly.',
+                status_error_desc: 'A temporary network error occurred. Please try again shortly or email creaive@creaive.co.kr directly.',
+                status_local_desc: 'You are viewing this page in a local/preview environment. Once hosted on GitHub Pages (https://...), submissions will be delivered directly to creaive@creaive.co.kr.'
             },
             cn: {
                 nav_work: '精选作品', nav_services: '业务领域', nav_global: '韩国协拍 · 全球制作',
@@ -1518,7 +1521,7 @@
                 lbl_lang_support: '支持咨询语言', val_lang_support: '支持韩语 · 英语 · 简体中文制作咨询',
                 disclaimer_title: '非邀约资料提交免责声明',
                 disclaimer_body: '请注意，本公司不审阅或接收任何未经事先邀约提交的剧本、大纲或创意构想。未经事先协商通过邮件或表单发送的相关资料将在未审阅情况下立即销毁，本公司不承担任何保密或补偿义务。',
-                form_title: '分享您的项目想法', form_subtitle: '填写姓名、邮箱和咨询内容后，信息将直接发送至 CREAIVE 负责人邮箱。',
+                form_title: '分享您的项目想法', form_subtitle: '只需填写姓名、邮箱和咨询内容即可快速发送。',
                 f_name: '姓名（公司）', f_email: '电子邮箱', f_type: '制作类型（选填）', f_schedule: '期望档期（选填）', f_budget: '预算范围（选填）', f_message: '咨询内容',
                 ph_name: '您的姓名或公司名称', ph_email: 'name@company.com', ph_schedule: '例：2026年下半年 / 可协商', ph_budget: '例：面议', ph_message: '请自由填写项目简介、合作意向或韩国拍摄需求。',
                 chip_drama: '电视剧 · 电影', chip_short: '微短剧', chip_ai: 'AI 影像内容', chip_fmv: '互动影游 (FMV)', chip_global: '全球制作 · 韩国协拍', chip_ip: '原创 IP · 联合制片', chip_other: '其他 · 沟通后确定',
@@ -1528,24 +1531,20 @@
                 meta_format: '形态', meta_role: '负责范围',
                 toast_copied: '邮箱地址已复制到剪贴板。',
                 status_sent_title: '您的咨询已成功提交。',
-                status_sent_desc: '您的信息已发送至 creaive@creaive.co.kr，我们的负责人查阅后会尽快回复您。',
-                status_local_desc: '当前为本地文件预览模式（file://），上传至 GitHub Pages（https://）后即可直接发送邮件。',
-                status_error_desc: '网络原因导致发送失败，请稍后重试或直接发送邮件至 creaive@creaive.co.kr。'
+                status_sent_desc: '您的信息已发送至 creaive@creaive.co.kr，我们的制片团队将尽快与您联系。',
+                status_error_desc: '因临时网络问题发送失败，请稍后重试或直接发送邮件至 creaive@creaive.co.kr。',
+                status_local_desc: '当前为本地/预览环境。部署至 GitHub Pages (https://...) 正式上线后，表单将直接发送至 creaive@creaive.co.kr。'
             }
         };
 
-        /**
-         * 유튜브 링크 또는 깃허브에 업로드한 MP4/MOV/WEBM 동영상 파일을 자동으로 인식해 플레이어를 생성합니다.
-         */
         function buildVideoEmbedHtml(fileOrUrl, posterUrl) {
-            if (!fileOrUrl || !fileOrUrl.trim()) return '';
-            const trimmed = fileOrUrl.trim();
-            const ytMatch = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+            const resolved = resolveMediaPath(fileOrUrl, '');
+            if (!resolved) return '';
+            const ytMatch = resolved.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
             if (ytMatch) {
                 return `<iframe class="w-full h-full min-h-[260px]" src="https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0" title="CREAIVE Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
             }
-            const videoSrc = resolveAssetPath(trimmed);
-            return `<video class="w-full h-full min-h-[260px] object-cover bg-black" src="${videoSrc}" poster="${posterUrl || ''}" controls autoplay playsinline></video>`;
+            return `<video class="w-full h-full min-h-[260px] object-cover bg-black" src="${resolved}" poster="${posterUrl || ''}" controls autoplay playsinline></video>`;
         }
 
         function renderBrandAndMedia() {
@@ -1556,21 +1555,20 @@
             if (studioSlot) studioSlot.innerHTML = createCreaiveLogoMarkup(true);
             if (footerSlot) footerSlot.innerHTML = createCreaiveLogoMarkup(false);
 
-            const heroBannerSrc = resolveAssetPath(SITE_MEDIA_CONFIG.heroImageFile, DEFAULT_FALLBACKS.heroBanner);
-            const heroBgVideoSrc = resolveAssetPath(SITE_MEDIA_CONFIG.heroVideoFile, '');
-
+            const heroImgUrl = resolveMediaPath(SITE_MEDIA_CONFIG.heroImageFile, DEFAULT_MEDIA.heroBannerImage);
+            const heroVidUrl = resolveMediaPath(SITE_MEDIA_CONFIG.heroVideoFile, '');
             const heroMediaSlot = document.getElementById('hero-media-slot');
             if (heroMediaSlot) {
-                if (heroBgVideoSrc) {
-                    heroMediaSlot.innerHTML = `<video src="${heroBgVideoSrc}" poster="${heroBannerSrc}" autoplay muted loop playsinline class="w-full h-full object-cover opacity-85"></video>`;
+                if (heroVidUrl) {
+                    heroMediaSlot.innerHTML = `<video src="${heroVidUrl}" poster="${heroImgUrl}" autoplay muted loop playsinline class="w-full h-full object-cover opacity-85"></video>`;
                 } else {
-                    heroMediaSlot.innerHTML = `<img src="${heroBannerSrc}" onerror="this.src='https://placehold.co/1600x900/111317/FFFFFF?text=CREAIVE'" alt="CREAIVE Studio Showcase" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-1000">`;
+                    heroMediaSlot.innerHTML = `<img src="${heroImgUrl}" onerror="this.src='https://placehold.co/1600x900/111317/FFFFFF?text=CREAIVE'" alt="CREAIVE Studio Showcase" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-1000">`;
                 }
             }
 
             const gpImg = document.getElementById('global-prod-img');
             if (gpImg) {
-                gpImg.src = resolveAssetPath(SITE_MEDIA_CONFIG.globalProductionImageFile, DEFAULT_FALLBACKS.globalProd);
+                gpImg.src = resolveMediaPath(SITE_MEDIA_CONFIG.globalProductionImageFile, DEFAULT_MEDIA.globalProductionImage);
                 gpImg.onerror = function () {
                     this.src = 'https://placehold.co/900x1100/111317/FFFFFF?text=KOREA+PRODUCTION';
                 };
@@ -1585,20 +1583,21 @@
         }
 
         function handleHeroBannerAction() {
-            if (SITE_MEDIA_CONFIG.heroShowreelFile && SITE_MEDIA_CONFIG.heroShowreelFile.trim() !== '') {
-                const heroBannerSrc = resolveAssetPath(SITE_MEDIA_CONFIG.heroImageFile, DEFAULT_FALLBACKS.heroBanner);
-                openVideoModal(SITE_MEDIA_CONFIG.heroShowreelFile, heroBannerSrc);
+            const showreelUrl = resolveMediaPath(SITE_MEDIA_CONFIG.heroShowreelFile, '');
+            if (showreelUrl) {
+                const heroImgUrl = resolveMediaPath(SITE_MEDIA_CONFIG.heroImageFile, DEFAULT_MEDIA.heroBannerImage);
+                openVideoModal(showreelUrl, heroImgUrl);
             } else {
                 const workSec = document.getElementById('work');
                 if (workSec) workSec.scrollIntoView({ behavior: 'smooth' });
             }
         }
 
-        function openVideoModal(fileOrUrl, posterUrl) {
+        function openVideoModal(videoUrl, posterUrl) {
             const modal = document.getElementById('video-modal');
             const container = document.getElementById('video-modal-container');
             if (!modal || !container) return;
-            container.innerHTML = buildVideoEmbedHtml(fileOrUrl, posterUrl);
+            container.innerHTML = buildVideoEmbedHtml(videoUrl, posterUrl);
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             document.body.style.overflow = 'hidden';
@@ -1660,8 +1659,8 @@
             }
 
             gridEl.innerHTML = filtered.map(p => {
-                const posterSrc = resolveAssetPath(p.posterFile, p.fallbackPoster);
-                const hasVideo = p.videoFile && p.videoFile.trim() !== '';
+                const posterSrc = resolveMediaPath(p.posterFile, p.defaultPoster);
+                const hasVideo = Boolean(resolveMediaPath(p.videoFile, ''));
                 return `
                     <article
                         onclick="openProjectModal(${p.id})"
@@ -1716,11 +1715,12 @@
             if (!p) return;
             activeModalProjectId = id;
             const dict = I18N[currentLang];
-            const posterSrc = resolveAssetPath(p.posterFile, p.fallbackPoster);
 
+            const posterSrc = resolveMediaPath(p.posterFile, p.defaultPoster);
+            const videoSrc = resolveMediaPath(p.videoFile, '');
             const mediaBox = document.getElementById('modal-media-box');
-            if (p.videoFile && p.videoFile.trim() !== '') {
-                mediaBox.innerHTML = buildVideoEmbedHtml(p.videoFile, posterSrc);
+            if (videoSrc) {
+                mediaBox.innerHTML = buildVideoEmbedHtml(videoSrc, posterSrc);
             } else {
                 mediaBox.innerHTML = `<img src="${posterSrc}" onerror="this.src='https://placehold.co/600x800/111317/FFFFFF?text=CREAIVE'" alt="${p.title[currentLang]}" class="w-full h-full min-h-[280px] object-cover">`;
             }
@@ -1749,9 +1749,12 @@
 
         function closeProjectModal() {
             const modal = document.getElementById('project-modal');
-            document.getElementById('modal-media-box').innerHTML = '';
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            const mediaBox = document.getElementById('modal-media-box');
+            if (mediaBox) mediaBox.innerHTML = '';
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
             document.body.style.overflow = '';
         }
 
@@ -1795,9 +1798,8 @@
 
             const heroActionLabel = document.getElementById('hero-action-label');
             if (heroActionLabel) {
-                heroActionLabel.textContent = (SITE_MEDIA_CONFIG.heroShowreelFile && SITE_MEDIA_CONFIG.heroShowreelFile.trim() !== '')
-                    ? dict.hero_reel_play
-                    : dict.hero_reel_btn;
+                const hasShowreel = Boolean(resolveMediaPath(SITE_MEDIA_CONFIG.heroShowreelFile, ''));
+                heroActionLabel.textContent = hasShowreel ? dict.hero_reel_play : dict.hero_reel_btn;
             }
 
             document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -1826,6 +1828,23 @@
             }, 3400);
         }
 
+        function showFormStatus(type, title, desc) {
+            const box = document.getElementById('form-status-box');
+            if (!box) return;
+            box.className = 'rounded-xl p-4 text-xs sm:text-sm leading-relaxed border';
+            if (type === 'success') {
+                box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+            } else if (type === 'warning') {
+                box.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+            } else {
+                box.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+            }
+            box.innerHTML = title
+                ? `<p class="font-semibold mb-1">${title}</p><p>${desc}</p>`
+                : `<p>${desc}</p>`;
+            box.classList.remove('hidden');
+        }
+
         function copyEmail() {
             const email = SITE_MEDIA_CONFIG.contactEmail;
             const tempInput = document.createElement('textarea');
@@ -1844,46 +1863,21 @@
             document.body.removeChild(tempInput);
         }
 
+        /* ▼▼▼ [이메일 전송 함수 — Web3Forms(추천) & CORS 없는 표준 POST 2중 안전 구조] ▼▼▼ */
         /**
-         * 폼 하단에 상태 메시지(성공 / 안내 / 오류)를 깔끔하게 표시합니다.
-         */
-        function showFormStatus(type, title, desc) {
-            const box = document.getElementById('form-status-box');
-            if (!box) return;
-            box.classList.remove(
-                'hidden',
-                'bg-emerald-50', 'border-emerald-200', 'text-emerald-900',
-                'bg-amber-50', 'border-amber-200', 'text-amber-900',
-                'bg-red-50', 'border-red-200', 'text-red-900'
-            );
-
-            if (type === 'success') {
-                box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
-            } else if (type === 'warning') {
-                box.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
-            } else {
-                box.classList.add('bg-red-50', 'border-red-200', 'text-red-900');
-            }
-
-            box.innerHTML = title
-                ? `<p class="font-semibold mb-1">${title}</p><p class="opacity-90">${desc}</p>`
-                : `<p>${desc}</p>`;
-        }
-
-        /**
-         /* ▼▼▼ [여기부터 복사하세요: 이메일 전송 함수 시작] ▼▼▼ */
-        /**
-         * 실제 기업 홈페이지처럼 별도의 메일 앱을 띄우지 않고,
-         * 웹페이지에서 곧바로 creaive@creaive.co.kr 로 이메일을 발송합니다.
+         * 1순위: web3formsAccessKey가 입력되어 있으면 Web3Forms API로 페이지 이동 없이 즉시 발송 (가장 안정적)
+         * 2순위: customFormEndpoint가 입력되어 있으면 해당 엔드포인트로 발송
+         * 3순위: 별도 키가 없으면 CORS 차단이 절대 나지 않는 표준 HTML <form method="POST"> 방식으로 직접 전송
          */
         async function handleInquirySubmit(event) {
             event.preventDefault();
             const dict = I18N[currentLang];
 
             // 스팸 봇 차단용 허니팟 검사
-            const honeyVal = document.getElementById('inq-honey')?.value;
-            if (honeyVal) return;
+            const honeyEl = document.getElementById('inq-honey');
+            if (honeyEl && honeyEl.value) return;
 
+            const form = document.getElementById('inquiry-form');
             const name = document.getElementById('inq-name').value.trim();
             const email = document.getElementById('inq-email').value.trim();
             const schedule = document.getElementById('inq-schedule').value.trim() || '-';
@@ -1918,101 +1912,119 @@
             if (submitArrow) submitArrow.textContent = '…';
 
             const recipientEmail = (SITE_MEDIA_CONFIG.contactEmail || 'creaive@creaive.co.kr').trim();
+            const web3Key = (SITE_MEDIA_CONFIG.web3formsAccessKey || '').trim();
+            const customEndpoint = (SITE_MEDIA_CONFIG.customFormEndpoint || '').trim();
 
-            // [수정 1] encodeURIComponent 제거: '@'가 '%40'으로 바뀌면 FormSubmit 서버가 거부하므로 이메일 원문 그대로 사용
-            const endpoint = (SITE_MEDIA_CONFIG.customFormEndpoint && SITE_MEDIA_CONFIG.customFormEndpoint.trim() !== '')
-                ? SITE_MEDIA_CONFIG.customFormEndpoint.trim()
-                : `https://formsubmit.co/ajax/${recipientEmail}`;
+            // [1순위] Web3Forms API 전송 (가장 안정적 · 페이지 이동 없음 · CORS 오류 없음)
+            if (web3Key) {
+                const formData = new FormData();
+                formData.append('access_key', web3Key);
+                formData.append('subject', `[CREAIVE 홈페이지 문의] ${name}`);
+                formData.append('from_name', 'CREAIVE Website');
+                formData.append('replyto', email);
+                formData.append('name', name);
+                formData.append('email', email);
+                formData.append('project_type', typeText);
+                formData.append('schedule', schedule);
+                formData.append('budget', budgetText);
+                formData.append('message', message);
 
-            // [수정 2] JSON 대신 FormData 사용: 브라우저 CORS 사전요청(Preflight) 차단을 방지하고 안정적으로 전송
-            const formData = new FormData();
-            formData.append('_subject', `[CREAIVE 홈페이지 문의] ${name}`);
-            formData.append('_replyto', email);
-            formData.append('_template', 'table');
-            formData.append('_captcha', 'false');
-            formData.append('_url', window.location.href);
-            formData.append('name', name);
-            formData.append('email', email);
-            formData.append('type', typeText);
-            formData.append('schedule', schedule);
-            formData.append('budget', budgetText);
-            formData.append('message', message);
+                try {
+                    const res = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    const result = await res.json().catch(() => ({}));
 
-            // 최초 1회 인증 안내 및 웹서버 안내 다국어 메시지
-            const extraMsg = {
-                kr: {
-                    actTitle: '최초 1회 이메일 인증이 필요합니다.',
-                    actDesc: `${recipientEmail} 메일함(스팸함 포함)으로 FormSubmit 인증 메일이 발송되었습니다. 메일 안의 "Activate Form" 버튼을 한 번만 클릭하시면 이후 모든 문의가 정상 수신됩니다.`,
-                    srvDesc: '깃허브 페이지(https://...) 등 실제 웹 주소에 올린 뒤 테스트해 주세요.'
-                },
-                en: {
-                    actTitle: 'One-Time Email Activation Required',
-                    actDesc: `An activation email from FormSubmit has been sent to ${recipientEmail} (please check spam too). Click "Activate Form" once to enable all future inquiries.`,
-                    srvDesc: 'Please test this form on your live web URL (https://...) such as GitHub Pages.'
-                },
-                cn: {
-                    actTitle: '需要完成首次邮箱激活',
-                    actDesc: `FormSubmit 已向 ${recipientEmail} 发送激活邮件（请同时检查垃圾箱）。点击邮件中的 "Activate Form" 按钮一次后，后续所有咨询即可正常接收。`,
-                    srvDesc: '请将网页部署到 GitHub Pages（https://...）等正式网址后再测试提交。'
+                    if (res.ok && result.success) {
+                        form.reset();
+                        document.querySelectorAll('.type-chip.selected').forEach(c => c.click());
+                        showFormStatus('success', dict.status_sent_title, dict.status_sent_desc);
+                        showToast(dict.status_sent_title);
+                    } else {
+                        const detail = result.message ? ` (${result.message})` : '';
+                        showFormStatus('error', '', `${dict.status_error_desc}${detail}`);
+                    }
+                } catch (err) {
+                    showFormStatus('error', '', `${dict.status_error_desc} (${err.message})`);
+                } finally {
+                    if (submitBtn) submitBtn.disabled = false;
+                    if (submitText) submitText.textContent = dict.f_submit;
+                    if (submitArrow) submitArrow.textContent = '↗';
                 }
-            }[currentLang] || {};
-
-            try {
-                const res = await fetch(endpoint, {
-                    method: 'POST',
-                    headers: {
-                        'Accept': 'application/json'
-                    },
-                    body: formData
-                });
-
-                const result = await res.json().catch(() => ({}));
-                const serverMsg = String(result.message || '');
-                const lowerMsg = serverMsg.toLowerCase();
-
-                // [수정 3] FormSubmit 최초 1회 인증 대기 응답을 에러가 아닌 안내 메시지로 정확히 표시
-                if (lowerMsg.includes('activat')) {
-                    showFormStatus('warning', extraMsg.actTitle, extraMsg.actDesc);
-                    showToast(extraMsg.actTitle);
-                    return;
-                }
-
-                if (lowerMsg.includes('web server') || lowerMsg.includes('html file')) {
-                    showFormStatus('warning', '', extraMsg.srvDesc);
-                    return;
-                }
-
-                const isSuccess = res.ok && (result.success === true || result.success === 'true' || result.ok === true);
-
-                if (isSuccess) {
-                    document.getElementById('inquiry-form').reset();
-                    document.querySelectorAll('.type-chip.selected').forEach(c => c.click());
-                    showFormStatus('success', dict.status_sent_title, dict.status_sent_desc);
-                    showToast(dict.status_sent_title);
-                } else {
-                    const detail = serverMsg ? ` (${serverMsg})` : '';
-                    showFormStatus('error', '', `${dict.status_error_desc}${detail}`);
-                }
-            } catch (err) {
-                showFormStatus('error', '', dict.status_error_desc);
-            } finally {
-                if (submitBtn) submitBtn.disabled = false;
-                if (submitText) submitText.textContent = dict.f_submit;
-                if (submitArrow) submitArrow.textContent = '↗';
+                return;
             }
+
+            // [2순위] 사용자가 Formspree 등 별도 엔드포인트를 직접 입력한 경우
+            if (customEndpoint) {
+                const formData = new FormData();
+                formData.append('name', name);
+                formData.append('email', email);
+                formData.append('project_type', typeText);
+                formData.append('schedule', schedule);
+                formData.append('budget', budgetText);
+                formData.append('message', message);
+
+                try {
+                    const res = await fetch(customEndpoint, {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json' },
+                        body: formData
+                    });
+                    if (res.ok) {
+                        form.reset();
+                        document.querySelectorAll('.type-chip.selected').forEach(c => c.click());
+                        showFormStatus('success', dict.status_sent_title, dict.status_sent_desc);
+                        showToast(dict.status_sent_title);
+                    } else {
+                        showFormStatus('error', '', `${dict.status_error_desc} (HTTP ${res.status})`);
+                    }
+                } catch (err) {
+                    showFormStatus('error', '', `${dict.status_error_desc} (${err.message})`);
+                } finally {
+                    if (submitBtn) submitBtn.disabled = false;
+                    if (submitText) submitText.textContent = dict.f_submit;
+                    if (submitArrow) submitArrow.textContent = '↗';
+                }
+                return;
+            }
+
+            // [3순위 — 기본값] CORS 차단이 절대 발생하지 않는 표준 HTML <form method="POST"> 직접 전송
+            const returnUrl = `${window.location.origin}${window.location.pathname}?sent=1#contact`;
+            document.getElementById('inq-hidden-subject').value = `[CREAIVE 홈페이지 문의] ${name}`;
+            document.getElementById('inq-hidden-next').value = returnUrl;
+            document.getElementById('inq-hidden-type').value = typeText;
+            document.getElementById('inq-hidden-currency').value = selectedCurrency;
+
+            form.action = `https://formsubmit.co/${recipientEmail}`;
+            form.method = 'POST';
+            form.submit();
         }
-        /* ▲▲▲ [여기까지 복사하세요: 이메일 전송 함수 끝] ▲▲▲ */
+        /* ▲▲▲ [이메일 전송 함수 끝] ▲▲▲ */
 
         document.addEventListener('DOMContentLoaded', () => {
             renderBrandAndMedia();
             setLanguage('kr');
 
+            // 표준 HTML POST 전송 완료 후(?sent=1) 홈페이지로 자동 복귀했을 때 성공 안내 표시
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('sent') === '1') {
+                const dict = I18N[currentLang];
+                showFormStatus('success', dict.status_sent_title, dict.status_sent_desc);
+                showToast(dict.status_sent_title);
+                if (window.history && window.history.replaceState) {
+                    window.history.replaceState({}, document.title, `${window.location.pathname}#contact`);
+                }
+            }
+
+            // 다국어 전환 버튼 이벤트
             document.querySelectorAll('.lang-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     setLanguage(btn.getAttribute('data-lang'));
                 });
             });
 
+            // 모바일 메뉴 토글
             const mobileBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
             const iconOpen = document.getElementById('icon-open');
@@ -2032,6 +2044,7 @@
                 });
             }
 
+            // 사업 영역 아코디언
             document.querySelectorAll('.accordion-trigger').forEach(trigger => {
                 trigger.addEventListener('click', () => {
                     const item = trigger.closest('.accordion-item');
@@ -2039,6 +2052,7 @@
                 });
             });
 
+            // 문의 폼 제작 유형 칩 선택
             document.querySelectorAll('.type-chip').forEach(chip => {
                 chip.addEventListener('click', () => {
                     chip.classList.toggle('selected');
@@ -2052,6 +2066,7 @@
                 });
             });
 
+            // 예산 통화 단위 선택
             document.querySelectorAll('.currency-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     selectedCurrency = btn.getAttribute('data-currency');
@@ -2065,6 +2080,7 @@
                 });
             });
 
+            // 모달 바깥 클릭 및 ESC 닫기
             const projModal = document.getElementById('project-modal');
             const vidModal = document.getElementById('video-modal');
             if (projModal) {
@@ -2084,6 +2100,7 @@
                 }
             });
 
+            // 스크롤 리빌 애니메이션
             const reveals = document.querySelectorAll('.reveal');
             if ('IntersectionObserver' in window) {
                 const observer = new IntersectionObserver((entries) => {
