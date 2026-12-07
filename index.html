@@ -1869,6 +1869,12 @@
          * 2순위: customFormEndpoint가 입력되어 있으면 해당 엔드포인트로 발송
          * 3순위: 별도 키가 없으면 CORS 차단이 절대 나지 않는 표준 HTML <form method="POST"> 방식으로 직접 전송
          */
+        /* ▼▼▼ [여기부터 복사하세요: 이메일 전송 함수 시작] ▼▼▼ */
+        /**
+         * Web3Forms API 전용 이메일 전송 함수 (죽어 있는 formsubmit.co 완전 제거)
+         * - web3formsAccessKey가 입력되어 있으면 페이지 이동 없이 1초 만에 creaive@creaive.co.kr로 발송됩니다.
+         * - 키가 비어 있으면 에러 페이지로 이동하지 않고 화면 안에 안내 문구를 띄워줍니다.
+         */
         async function handleInquirySubmit(event) {
             event.preventDefault();
             const dict = I18N[currentLang];
@@ -1901,6 +1907,19 @@
                 return;
             }
 
+            const web3Key = (SITE_MEDIA_CONFIG.web3formsAccessKey || '').trim();
+            const customEndpoint = (SITE_MEDIA_CONFIG.customFormEndpoint || '').trim();
+
+            // 키가 비어 있거나 아직 반영되지 않았을 때 (절대 formsubmit.co로 이동하지 않음)
+            if (!web3Key && !customEndpoint) {
+                showFormStatus(
+                    'warning',
+                    'Web3Forms Access Key가 입력되지 않았습니다.',
+                    'index.html의 SITE_MEDIA_CONFIG 안쪽 web3formsAccessKey: \'\' 따옴표 안에 발급받은 키를 넣고 저장한 뒤, 1~2분 후 Ctrl+Shift+R(강력 새로고침)을 눌러 다시 시도해 주세요.'
+                );
+                return;
+            }
+
             const submitBtn = document.getElementById('submit-btn');
             const submitText = document.getElementById('submit-btn-text');
             const submitArrow = document.getElementById('submit-btn-arrow');
@@ -1911,17 +1930,12 @@
             if (submitText) submitText.textContent = dict.f_sending;
             if (submitArrow) submitArrow.textContent = '…';
 
-            const recipientEmail = (SITE_MEDIA_CONFIG.contactEmail || 'creaive@creaive.co.kr').trim();
-            const web3Key = (SITE_MEDIA_CONFIG.web3formsAccessKey || '').trim();
-            const customEndpoint = (SITE_MEDIA_CONFIG.customFormEndpoint || '').trim();
-
-            // [1순위] Web3Forms API 전송 (가장 안정적 · 페이지 이동 없음 · CORS 오류 없음)
+            // [1순위] Web3Forms API 전송 (AWS 서버 · 페이지 이동 없음 · CORS 오류 없음)
             if (web3Key) {
                 const formData = new FormData();
                 formData.append('access_key', web3Key);
                 formData.append('subject', `[CREAIVE 홈페이지 문의] ${name}`);
                 formData.append('from_name', 'CREAIVE Website');
-                formData.append('replyto', email);
                 formData.append('name', name);
                 formData.append('email', email);
                 formData.append('project_type', typeText);
@@ -1932,6 +1946,7 @@
                 try {
                     const res = await fetch('https://api.web3forms.com/submit', {
                         method: 'POST',
+                        headers: { 'Accept': 'application/json' },
                         body: formData
                     });
                     const result = await res.json().catch(() => ({}));
@@ -1955,52 +1970,38 @@
                 return;
             }
 
-            // [2순위] 사용자가 Formspree 등 별도 엔드포인트를 직접 입력한 경우
-            if (customEndpoint) {
-                const formData = new FormData();
-                formData.append('name', name);
-                formData.append('email', email);
-                formData.append('project_type', typeText);
-                formData.append('schedule', schedule);
-                formData.append('budget', budgetText);
-                formData.append('message', message);
+            // [2순위] Formspree 등 별도 엔드포인트 직접 입력 시
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('email', email);
+            formData.append('project_type', typeText);
+            formData.append('schedule', schedule);
+            formData.append('budget', budgetText);
+            formData.append('message', message);
 
-                try {
-                    const res = await fetch(customEndpoint, {
-                        method: 'POST',
-                        headers: { 'Accept': 'application/json' },
-                        body: formData
-                    });
-                    if (res.ok) {
-                        form.reset();
-                        document.querySelectorAll('.type-chip.selected').forEach(c => c.click());
-                        showFormStatus('success', dict.status_sent_title, dict.status_sent_desc);
-                        showToast(dict.status_sent_title);
-                    } else {
-                        showFormStatus('error', '', `${dict.status_error_desc} (HTTP ${res.status})`);
-                    }
-                } catch (err) {
-                    showFormStatus('error', '', `${dict.status_error_desc} (${err.message})`);
-                } finally {
-                    if (submitBtn) submitBtn.disabled = false;
-                    if (submitText) submitText.textContent = dict.f_submit;
-                    if (submitArrow) submitArrow.textContent = '↗';
+            try {
+                const res = await fetch(customEndpoint, {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json' },
+                    body: formData
+                });
+                if (res.ok) {
+                    form.reset();
+                    document.querySelectorAll('.type-chip.selected').forEach(c => c.click());
+                    showFormStatus('success', dict.status_sent_title, dict.status_sent_desc);
+                    showToast(dict.status_sent_title);
+                } else {
+                    showFormStatus('error', '', `${dict.status_error_desc} (HTTP ${res.status})`);
                 }
-                return;
+            } catch (err) {
+                showFormStatus('error', '', `${dict.status_error_desc} (${err.message})`);
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+                if (submitText) submitText.textContent = dict.f_submit;
+                if (submitArrow) submitArrow.textContent = '↗';
             }
-
-            // [3순위 — 기본값] CORS 차단이 절대 발생하지 않는 표준 HTML <form method="POST"> 직접 전송
-            const returnUrl = `${window.location.origin}${window.location.pathname}?sent=1#contact`;
-            document.getElementById('inq-hidden-subject').value = `[CREAIVE 홈페이지 문의] ${name}`;
-            document.getElementById('inq-hidden-next').value = returnUrl;
-            document.getElementById('inq-hidden-type').value = typeText;
-            document.getElementById('inq-hidden-currency').value = selectedCurrency;
-
-            form.action = `https://formsubmit.co/${recipientEmail}`;
-            form.method = 'POST';
-            form.submit();
         }
-        /* ▲▲▲ [이메일 전송 함수 끝] ▲▲▲ */
+        /* ▲▲▲ [여기까지 복사하세요: 이메일 전송 함수 끝] ▲▲▲ */
 
         document.addEventListener('DOMContentLoaded', () => {
             renderBrandAndMedia();
